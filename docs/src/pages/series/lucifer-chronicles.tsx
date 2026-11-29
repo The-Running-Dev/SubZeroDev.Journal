@@ -9,6 +9,12 @@ export default function LuciferChronicles(): React.JSX.Element {
       title="Lucifer Chronicles"
       entries={[
         {
+          label: 'Journal',
+          title: 'The Devil Has Some Hope for America',
+          description: 'An immigrant reflects on work, belonging, public service, and rediscovering a little hope for America.',
+          href: '/the-devil-has-some-hope-for-america/'
+        },
+        {
           title: "The Girl Who Said ‘Hola’",
           description: "One unsolicited greeting, a hundred-dollar Seeking Arrangement subscription, and a diplomatic incident with the Prince of Darkness.",
           href: "/the-girl-who-said-hola/"
