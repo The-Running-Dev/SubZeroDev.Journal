@@ -15,6 +15,11 @@ export default function LuciferChronicles(): React.JSX.Element {
           href: '/the-devil-has-some-hope-for-america/'
         },
         {
+          title: 'The Mother Has Left the Chat',
+          description: 'Lucifer, God, and Discount Marcus inspect a final family email, a spectacular reply, and an email block that needs another attempt.',
+          href: '/the-mother-has-left-the-chat/'
+        },
+        {
           title: "The Girl Who Said ‘Hola’",
           description: "One unsolicited greeting, a hundred-dollar Seeking Arrangement subscription, and a diplomatic incident with the Prince of Darkness.",
           href: "/the-girl-who-said-hola/"
