@@ -7,7 +7,6 @@ authors:
 date: 2026-11-11T17:00:00Z
 tags:
   - lucifer
-  - stories
   - absurd
   - family
 ---
