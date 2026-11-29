@@ -9,6 +9,12 @@ export default function LuciferChronicles(): React.JSX.Element {
       title="Lucifer Chronicles"
       entries={[
         {
+          label: 'Journal',
+          title: 'The Devil Has Some Hope for America',
+          description: 'An immigrant reflects on work, belonging, public service, and rediscovering a little hope for America.',
+          href: '/the-devil-has-some-hope-for-america/'
+        },
+        {
           title: 'The Mother Has Left the Chat',
           description: 'Lucifer, God, and Discount Marcus inspect a final family email, a spectacular reply, and an email block that needs another attempt.',
           href: '/the-mother-has-left-the-chat/'
