@@ -268,6 +268,7 @@ jobs:
                   app: blog-bot
                   digest: ${{ needs.image.outputs.digest }}
                   token: ${{ secrets.INFRA_DISPATCH_TOKEN }}
+                  infra-repository: AbsoluteZeroDev/SubZeroDev.Infra
 
             - name: Check out repository
               uses: actions/checkout@v7
