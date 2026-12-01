@@ -65,7 +65,7 @@ Substitute `ghcr.io/the-running-dev/subzerodev-blog-mcp:latest` for
 `subzerodev-blog-mcp` in any `docker run` command below to run the
 published image instead of one built locally. For Compose, use the form that
 matches the environment: `tools/blog-mcp/docker-compose.yml` is for local
-builds, while the repository-root [`docker-compose.yml`](https://github.com/The-Running-Dev/SubZeroDev.Blog/blob/main/docker-compose.yml)
+builds, while the repository-root [`docker-compose.yml`](https://github.com/The-Running-Dev/SubZeroDev.Journal/blob/main/docker-compose.yml)
 pulls the published GHCR image for an always-on deployment.
 
 Run with only env vars and a named volume — no bind mount anywhere
@@ -74,7 +74,7 @@ Run with only env vars and a named volume — no bind mount anywhere
 ```bash
 docker run -i --rm \
   -v blog-workspace:/workspace \
-  -e BLOG_MCP_CLONE_URL=https://github.com/The-Running-Dev/SubZeroDev.Blog.git \
+  -e BLOG_MCP_CLONE_URL=https://github.com/The-Running-Dev/SubZeroDev.Journal.git \
   -e BLOG_MCP_GIT_USER_NAME=blog-bot -e BLOG_MCP_GIT_USER_EMAIL=bot@subzerodev.com \
   subzerodev-blog-mcp
 ```
@@ -85,7 +85,7 @@ Or run outside a container during development:
 cd tools/blog-mcp
 npm install
 npm run build
-BLOG_MCP_CLONE_URL=https://github.com/The-Running-Dev/SubZeroDev.Blog.git \
+BLOG_MCP_CLONE_URL=https://github.com/The-Running-Dev/SubZeroDev.Journal.git \
 BLOG_MCP_WORKSPACE=/tmp/blog-workspace \
 BLOG_MCP_GIT_USER_NAME=blog-bot BLOG_MCP_GIT_USER_EMAIL=bot@subzerodev.com \
 node dist/index.js
@@ -235,7 +235,7 @@ defaults to `/workspace`.
       "args": [
         "run", "-i", "--rm",
         "-v", "blog-workspace:/workspace",
-        "-e", "BLOG_MCP_CLONE_URL=https://github.com/The-Running-Dev/SubZeroDev.Blog.git",
+        "-e", "BLOG_MCP_CLONE_URL=https://github.com/The-Running-Dev/SubZeroDev.Journal.git",
         "-e", "BLOG_MCP_GIT_USER_NAME=blog-bot",
         "-e", "BLOG_MCP_GIT_USER_EMAIL=bot@subzerodev.com",
         "subzerodev-blog-mcp"
@@ -263,7 +263,7 @@ leak its server state forever.
 ```bash
 docker run --rm -p 8765:8765 \
   -v blog-workspace:/workspace \
-  -e BLOG_MCP_CLONE_URL=https://github.com/The-Running-Dev/SubZeroDev.Blog.git \
+  -e BLOG_MCP_CLONE_URL=https://github.com/The-Running-Dev/SubZeroDev.Journal.git \
   -e BLOG_MCP_GIT_USER_NAME=blog-bot -e BLOG_MCP_GIT_USER_EMAIL=bot@subzerodev.com \
   -e BLOG_MCP_HTTP_HOST=0.0.0.0 -e BLOG_MCP_HTTP_TOKEN \
   subzerodev-blog-mcp http
@@ -426,7 +426,7 @@ loaded) and "Delete" (confirms, then drives the same guided branch → delete
 ```bash
 docker run --rm -p 8765:8765 \
   -v blog-workspace:/workspace \
-  -e BLOG_MCP_CLONE_URL=https://github.com/The-Running-Dev/SubZeroDev.Blog.git \
+  -e BLOG_MCP_CLONE_URL=https://github.com/The-Running-Dev/SubZeroDev.Journal.git \
   -e BLOG_MCP_GIT_USER_NAME=blog-bot -e BLOG_MCP_GIT_USER_EMAIL=bot@subzerodev.com \
   -e BLOG_MCP_HTTP_HOST=0.0.0.0 -e GH_TOKEN -e BLOG_MCP_UI_PASSWORD_HASH \
   subzerodev-blog-mcp serve
@@ -757,7 +757,7 @@ node test/smoke-stdio.mjs                  # exercises the built server over a r
 node test/smoke-stdio.mjs --read-only      # same, asserting write and remote tools are unregistered
 node test/smoke-stdio.mjs --remote         # same, asserting Tier C tools are registered
 node test/smoke-stdio.mjs --scheduler      # same, asserting the blog_schedule_* tools are registered
-BLOG_MCP_CLONE_URL=https://github.com/The-Running-Dev/SubZeroDev.Blog.git \
+BLOG_MCP_CLONE_URL=https://github.com/The-Running-Dev/SubZeroDev.Journal.git \
 BLOG_MCP_WORKSPACE=/tmp/blog-workspace \
 BLOG_MCP_GIT_USER_NAME=blog-bot BLOG_MCP_GIT_USER_EMAIL=bot@subzerodev.com \
 node dist/http-bin.js --port 8765          # runs the HTTP transport directly, outside Docker

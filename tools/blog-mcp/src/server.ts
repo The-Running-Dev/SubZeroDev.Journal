@@ -21,7 +21,7 @@ export interface CreateServerOptions {
 
 const SERVER_INSTRUCTIONS = [
   [
-    'Authoring and publishing server for the SubZeroDev.Blog Docusaurus repo',
+    'Authoring and publishing server for the SubZeroDev.Journal Docusaurus repo',
     '(docs/blog). Tools are grouped by what they touch, so pick by intent:',
     'read-only content lookup and validation -- blog_repo_status,',
     'blog_list_posts, blog_get_post, blog_list_tags, blog_list_authors,',

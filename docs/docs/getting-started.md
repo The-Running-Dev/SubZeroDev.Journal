@@ -18,8 +18,8 @@ install yet.
 ## Clone and Inspect
 
 ```powershell
-git clone https://github.com/The-Running-Dev/SubZeroDev.Blog.git
-Set-Location SubZeroDev.Blog
+git clone https://github.com/The-Running-Dev/SubZeroDev.Journal.git
+Set-Location SubZeroDev.Journal
 git status --short --branch
 ```
 
