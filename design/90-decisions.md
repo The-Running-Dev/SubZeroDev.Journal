@@ -254,3 +254,9 @@ Context: The user approved a small swipe hint to make horizontal table scrolling
 Chosen: Add a local MDX table overlay that measures actual overflow below 768px and displays "Swipe to see all columns" only above overflowing article tables. Recheck when table dimensions or the breakpoint change, including reading-size changes. Associate the hint with the table and make overflowing tables keyboard-focusable. Use the existing muted text colour and compact spacing; keep everything local.
 Rejected: A permanent hint above every table adds noise when all columns fit. A CSS-only label cannot determine actual overflow. Editing each post duplicates presentation logic in authored content. The earlier CSS-only containment remains sufficient for scrolling itself; a component wrapper is now justified by the requested conditional explanation.
 Reversibility: cheap
+
+### 2026-08-30 — Adopt the current kit's narrative-first bug report prompt
+Context: `/kit-sync` found that `.github/ISSUE_TEMPLATE/bug.md` still carried the shorter prompt installed in August while the shared kit now asks the reporter to describe the recognizable behavior before diagnosing it. The reproduction steps, done condition, and agent instructions are otherwise identical.
+Chosen: Adopt the kit wording: the symptom names what the reporter was doing, expected, and observed in one recognizable narrative, while the following line records only the branch, version, or environment.
+Rejected: **Retain the shorter `Expected <what>, got <what>` prompt** — more compact and familiar, but it encourages a diagnosis-shaped summary and leaves this installed template deliberately divergent from the shared source without a repository-specific need.
+Reversibility: cheap
