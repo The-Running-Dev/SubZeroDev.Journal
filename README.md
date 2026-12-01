@@ -44,7 +44,7 @@ To preview the site locally:
 
 ### Publishing tools
 
-[`tools/blog-mcp`](https://github.com/The-Running-Dev/SubZeroDev.Blog/tree/main/tools/blog-mcp)
+[`tools/blog-mcp`](https://github.com/The-Running-Dev/SubZeroDev.Journal/tree/main/tools/blog-mcp)
 exposes this repository's deterministic publishing steps — front-matter
 validation, post authoring, tag and hub maintenance, and local git — as
 callable MCP tools, so an agent no longer has to get them right by reading
@@ -59,7 +59,7 @@ the pinned
 container rather than being copied into this repository.
 
 The implementation plan is tracked in
-[MILESTONES.md](https://github.com/The-Running-Dev/SubZeroDev.Blog/blob/main/MILESTONES.md).
+[MILESTONES.md](https://github.com/The-Running-Dev/SubZeroDev.Journal/blob/main/MILESTONES.md).
 
 ## License
 

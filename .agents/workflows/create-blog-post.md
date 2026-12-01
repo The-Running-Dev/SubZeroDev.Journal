@@ -112,7 +112,7 @@ Add the repository's excerpt marker in a natural position near the beginning of 
 
 `<!-- truncate -->`
 
-Do not place the marker inside the front matter, a paragraph, blockquote, or other Markdown construct. Keep any additional `# ` headings **after** the marker — one before it is fine (the themed title), but a second one before it renders unstyled and oversized on the blog index and tag pages (`blog_validate_posts`'s `SingleH1` rule catches this; see pull requests [#30](https://github.com/The-Running-Dev/SubZeroDev.Blog/pull/30) and [#31](https://github.com/The-Running-Dev/SubZeroDev.Blog/pull/31), which fixed exactly this bug in `docs/blog/2026-07-30-the-absurdity-of-humanity.md`).
+Do not place the marker inside the front matter, a paragraph, blockquote, or other Markdown construct. Keep any additional `# ` headings **after** the marker — one before it is fine (the themed title), but a second one before it renders unstyled and oversized on the blog index and tag pages (`blog_validate_posts`'s `SingleH1` rule catches this; see pull requests [#30](https://github.com/The-Running-Dev/SubZeroDev.Journal/pull/30) and [#31](https://github.com/The-Running-Dev/SubZeroDev.Journal/pull/31), which fixed exactly this bug in `docs/blog/2026-07-30-the-absurdity-of-humanity.md`).
 
 If the post belongs to a curated series or project (its tags or slug match one of the hubs in `docs/src/pages/series/` or `docs/src/pages/projects/`), add it there too — a post that qualifies but is missing from its hub is a real, recurring gap (it produced a follow-up PR once already).
 
@@ -218,7 +218,7 @@ If CI fails, review feedback arrives before merge, or the deployment fails:
 5. Capture the replacement head SHA and enable auto-merge again with that SHA.
    - If `gh pr merge`/`blog_auto_merge` returns a `502` or `"Merge
      already in progress"` error, that is not necessarily a real conflict:
-     in [PR #35](https://github.com/The-Running-Dev/SubZeroDev.Blog/pull/35)
+     in [PR #35](https://github.com/The-Running-Dev/SubZeroDev.Journal/pull/35)
      both occurred back to back on an otherwise-mergeable PR and cleared on
      their own. Confirm actual state first: `gh pr view <pr> --json
      mergeable,mergeStateStatus,autoMergeRequest` returns `mergeStateStatus:

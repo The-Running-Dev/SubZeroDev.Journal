@@ -68,7 +68,7 @@ module "app" {
   source = "git::https://github.com/The-Running-Dev/SubZeroDev.Infra.git//modules/app?ref=v2.2.0"
 
   name          = "blog-bot" # The existing Portainer stack name; Portainer passes it as the compose project, which names the volume
-  repository    = "The-Running-Dev/SubZeroDev.Blog"
+  repository    = "The-Running-Dev/SubZeroDev.Journal"
   compose_files = ["docker-compose.yml", "compose.tunnel.yaml"]
 
   routes = { blogging = "http://blog-bot:8765" } # blogging.subzerodev.com

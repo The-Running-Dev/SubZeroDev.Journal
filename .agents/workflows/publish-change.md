@@ -167,7 +167,7 @@ If a required check fails, a review thread blocks the PR, or the head changes:
 5. Recompute `$headSha` and enable auto-merge again.
    - If `gh pr merge` returns a `502` or `"Merge already in progress"`
      error, that is not necessarily a real conflict: in
-     [PR #35](https://github.com/The-Running-Dev/SubZeroDev.Blog/pull/35)
+     [PR #35](https://github.com/The-Running-Dev/SubZeroDev.Journal/pull/35)
      both occurred back to back on an otherwise-mergeable PR and cleared on
      their own. Confirm actual state first: `gh pr view <pr> --json
      mergeable,mergeStateStatus,autoMergeRequest` returns `mergeStateStatus:

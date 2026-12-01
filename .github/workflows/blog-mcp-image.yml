@@ -245,7 +245,7 @@ jobs:
                 BLOG_MCP_TRANSPORT=serve
                 BLOG_MCP_HTTP_HOST=0.0.0.0
                 BLOG_MCP_HTTP_TOKEN=ci-smoke-not-a-real-token
-                BLOG_MCP_CLONE_URL=https://github.com/The-Running-Dev/SubZeroDev.Blog.git
+                BLOG_MCP_CLONE_URL=https://github.com/The-Running-Dev/SubZeroDev.Journal.git
                 BLOG_MCP_GIT_USER_NAME=ci-smoke
                 BLOG_MCP_GIT_USER_EMAIL=ci-smoke@invalid.example
             # Deployment is the separate `deploy` job below, which hands the pushed digest to Infra.
