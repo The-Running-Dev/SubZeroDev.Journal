@@ -10,6 +10,12 @@ export default function LuciferChronicles(): React.JSX.Element {
       entries={[
         {
           label: 'Journal',
+          title: 'One Employee, Enterprise Problems',
+          description: 'Alan Shore defends a one-person software enterprise before Lucifer, with a maintenance nightmare and an AI-powered appetite for build infrastructure.',
+          href: '/one-employee-enterprise-problems/'
+        },
+        {
+          label: 'Journal',
           title: 'The Devil Has Some Hope for America',
           description: 'An immigrant reflects on work, belonging, public service, and rediscovering a little hope for America.',
           href: '/the-devil-has-some-hope-for-america/'
