@@ -7,8 +7,9 @@ authors:
 date: 2026-11-09T00:00:00Z
 draft: true
 tags:
-  - stories
   - philosophy
+  - boundaries
+  - communication
 ---
 
 # Don't Mistake My Kindness for Inability
