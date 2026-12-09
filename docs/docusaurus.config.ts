@@ -105,6 +105,19 @@ const config: Config = {
   ],
 
   themeConfig: {
+    mermaid: {
+      options: {
+        fontFamily: 'Verdana, Geneva, sans-serif',
+        themeVariables: { lineColor: '#7c8797' },
+        htmlLabels: false,
+        flowchart: {
+          htmlLabels: false,
+          useMaxWidth: false,
+          nodeSpacing: 42,
+          rankSpacing: 36
+        }
+      }
+    },
     navbar: {
       items: [
         { to: '/journal/', position: 'left', label: 'Journal' },
