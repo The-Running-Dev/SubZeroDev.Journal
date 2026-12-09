@@ -10,6 +10,12 @@ export default function LuciferChronicles(): React.JSX.Element {
       entries={[
         {
           label: 'Journal',
+          title: 'I Asked What Was in the Shed. Apparently, I’m the Mayor.',
+          description: 'A project inventory turns into a census, and Lucifer and Discount Store Marcus convene an architecture review.',
+          href: '/i-asked-what-was-in-the-shed/'
+        },
+        {
+          label: 'Journal',
           title: 'One Employee, Enterprise Problems',
           description: 'Alan Shore defends a one-person software enterprise before Lucifer, with a maintenance nightmare and an AI-powered appetite for build infrastructure.',
           href: '/one-employee-enterprise-problems/'
