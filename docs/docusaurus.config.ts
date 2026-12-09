@@ -39,6 +39,7 @@ const config: Config = {
   baseUrl: '/',
   onBrokenLinks: 'throw',
   markdown: {
+    mermaid: true,
     hooks: {
       onBrokenMarkdownLinks: 'throw'
     }
@@ -46,6 +47,7 @@ const config: Config = {
   i18n: { defaultLocale: 'en', locales: ['en'] },
   plugins: ['./plugins/journal-discovery.cjs'],
   themes: [
+    '@docusaurus/theme-mermaid',
     [
       '@easyops-cn/docusaurus-search-local',
       {
