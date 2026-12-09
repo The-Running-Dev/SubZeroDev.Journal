@@ -15,6 +15,12 @@ export default function StateOfDev(): React.JSX.Element {
           label: "Week of 2026-11-30",
         },
         {
+          title: "State of Dev: Week of 2026-11-23",
+          description: "SubZeroDev shipped a runner pool, Game Engine 0.15.0, production identity infrastructure, self-hosted licensing foundations, and a considerably less decorative Dashboard.",
+          href: "/state-of-dev-2026-11-23/",
+          label: "Week of 2026-11-23",
+        },
+        {
           title: "State of Dev: Week of 2026-11-16",
           description: "SubZeroDev engineering accomplishments and open work for the week of 2026-11-16.",
           href: "/state-of-dev-2026-11-16/",
