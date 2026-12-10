@@ -2,7 +2,7 @@
 
 Manages the production blog-bot stack on the VPS through `modules/app` of SubZeroDev.Infra: the Portainer
 Git stack (stack 11, project `blog-bot`), the Cloudflare tunnel route and DNS record for
-`blogging.subzerodev.com`, and the GitHub `production` environment (`INFRA_DISPATCH_TOKEN`).
+`blogging.subzerodev.com`, and the GitHub `production` environment (`INFRA_DISPATCH_APP_CLIENT_ID` and `INFRA_DISPATCH_APP_KEY`).
 
 Run everything through `./deploy/tofu.ps1`; it loads credentials from your User-scope environment and the
 stack's values from a private var-file outside the repository.
