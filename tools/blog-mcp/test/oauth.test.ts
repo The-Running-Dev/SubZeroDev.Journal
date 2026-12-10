@@ -243,7 +243,10 @@ describe('OAuth remote MCP authorization', () => {
     expect(legacyData.capabilityProfile).not.toBe(readData.capabilityProfile);
     expect(legacyData.instanceId).toBe(readData.instanceId);
     expect(legacyData.revision).toBe(readData.revision);
-  });
+    // A full OAuth login plus two blog_repo_status calls against the real
+    // checkout (git status, plus git/gh/pwsh version lookups) has run past
+    // the 5s default on loaded CI runners.
+  }, 20_000);
 
   describe('unauthenticated endpoints are bounded against unbounded memory growth', () => {
     // Each test gets its own server rather than sharing one at describe
