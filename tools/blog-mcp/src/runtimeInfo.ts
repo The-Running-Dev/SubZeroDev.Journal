@@ -31,7 +31,7 @@ const FULL_SHA_PATTERN = /^[0-9a-f]{40}$/;
  * rather than reading `process.env` itself, so tests can exercise every
  * accepted/rejected shape without touching global state. An unset/empty
  * value defaults to `development` -- this is the normal case for every
- * non-image execution; the Dockerfile only sets a real value.
+ * non-image execution; only the Dockerfile sets a real value.
  */
 export function validateBuildRevision(raw: string | undefined): string {
   if (raw === undefined || raw === '') return DEVELOPMENT_REVISION;
