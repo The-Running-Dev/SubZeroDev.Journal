@@ -19,7 +19,21 @@ import { resolveOwnerRepo } from '../domain/github.js';
 import { defaultCapabilities, wrapTool, wrapMutatingTool, type ToolContext } from './context.js';
 import { formatCapabilityProfile } from '../runtimeInfo.js';
 
-async function toolVersions(repoRoot: string): Promise<Record<string, string>> {
+// Tool versions cannot change while this process runs, and each lookup spawns
+// git, gh and pwsh (pwsh alone takes about a second to start), so every
+// blog_repo_status call after the first reuses the first lookup.
+const toolVersionsByRoot = new Map<string, Promise<Record<string, string>>>();
+
+function toolVersions(repoRoot: string): Promise<Record<string, string>> {
+  let versions = toolVersionsByRoot.get(repoRoot);
+  if (!versions) {
+    versions = lookUpToolVersions(repoRoot);
+    toolVersionsByRoot.set(repoRoot, versions);
+  }
+  return versions;
+}
+
+async function lookUpToolVersions(repoRoot: string): Promise<Record<string, string>> {
   const versions: Record<string, string> = { node: process.version };
   for (const [name, args] of [
     ['git', ['--version']],
