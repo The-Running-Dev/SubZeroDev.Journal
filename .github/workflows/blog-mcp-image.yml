@@ -47,8 +47,10 @@ name: blog-mcp Image
             # blog_mcp_test-only inputs
             - "tools/blog-mcp/test/**"
             - "tools/blog-mcp/vitest.config.*"
-            # blog_mcp_compose inputs
+            # deployment Compose files: blog_mcp_image and blog_mcp_compose inputs
             - "docker-compose.yml"
+            - "compose.tunnel.yaml"
+            # other blog_mcp_compose inputs
             - "tools/blog-mcp/docker-compose.yml"
             - "tools/blog-mcp/.env.example"
             - "tools/blog-mcp/.env.ci"
@@ -200,10 +202,10 @@ jobs:
     # `Verify image build (pull request)` and `Publish image (ghcr.io)` jobs
     # (neither was a required check).
     #
-    # Runs only when the image inputs changed (blog_mcp_image), which
-    # structurally implies blog_mcp_test -- so `test` has run, and plain
-    # `needs` semantics mean the image is built only after the applicable
-    # tests pass. A manual dispatch forces every area true.
+    # Runs only when the image or deployment Compose inputs changed
+    # (blog_mcp_image), which structurally implies blog_mcp_test -- so
+    # `test` has run, and plain `needs` semantics mean the image is built
+    # only after the applicable tests pass. A manual dispatch forces every area true.
     #
     # What happens per event is decided inside container.yml: a pull request
     # builds and smoke-tests the image and pushes nothing; a push to main
@@ -329,6 +331,19 @@ jobs:
                   --env-file tools/blog-mcp/.env.ci
                   --profile http
                   config
+
+            # The tunnel overlay as the VPS stack layers it. TUNNEL_TOKEN is a
+            # placeholder: the overlay only requires it to be set.
+            # verification: true
+            - name: Validate deployment Compose files with the tunnel overlay
+              env:
+                  TUNNEL_TOKEN: placeholder
+              run: >-
+                  docker compose
+                  -f docker-compose.yml
+                  -f compose.tunnel.yaml
+                  --env-file tools/blog-mcp/.env.ci
+                  config --quiet
 
             # -f is explicit rather than relying on --project-directory alone
             # to also select the file: --project-directory sets the base

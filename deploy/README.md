@@ -27,6 +27,7 @@ stack's values from a private var-file outside the repository.
 
 ## Deploys
 
-A push to `main` that changes the image inputs builds the image, then the `deploy` job in
-`blog-mcp-image.yml` starts the Infra deploy workflow with its digest. Infra validates it, redeploys the
-stack and waits until `/healthz` reports that commit; the post-deploy script then verifies the MCP catalog.
+A push to `main` that changes the image inputs or the root Compose files (`docker-compose.yml`,
+`compose.tunnel.yaml`) builds the image, then the `deploy` job in `blog-mcp-image.yml` starts the Infra
+deploy workflow with its digest. Infra validates it, redeploys the stack and waits until `/healthz` reports
+that commit; the post-deploy script then verifies the MCP catalog.

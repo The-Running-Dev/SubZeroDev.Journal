@@ -153,29 +153,21 @@ scope. The OAuth callback URLs `https://claude.ai/api/mcp/auth_callback` and
 the dynamic registration flow; no server-side pre-registration is needed.
 
 Remote connectors run from the provider's cloud infrastructure, not the
-operator's browser. Nginx Proxy Manager must forward `/mcp`, `/.well-known/`,
-and `/oauth/` to `blog-bot:8765` without an interactive access-list challenge,
-and the public host's firewall must permit inbound connections from wherever
-that provider's connector actually runs. If the provider publishes a source
-IP range for outbound connector traffic, allow that range explicitly rather
-than opening the host broadly; check that provider's own documentation, since
-this varies by provider and changes over time. The `http` Compose profile is a
-bare MCP server and does not provide OAuth; use the default `blog-bot` service.
+operator's browser. The public hostname must pass `/mcp`, `/.well-known/`,
+and `/oauth/` through to `blog-bot:8765` without an interactive login
+challenge in front of them. The Cloudflare Tunnel connector dials out, so the
+VPS needs no inbound firewall rule for those connectors. The `http` Compose
+profile is a bare MCP server and does not provide OAuth; use the default
+`blog-bot` service.
 
-### Reverse proxy deployment
+### Tunnel deployment
 
-The deployment Compose file uses the named Docker network `proxy-net` by
-default, creating it when the stack is deployed. Attach the Nginx Proxy Manager
-stack to that same network:
-
-```bash
-docker network connect proxy-net <nginx-proxy-manager-container>
-```
-
-Set `BLOG_MCP_PROXY_NETWORK` when the deployment should use a different named
-network. Configure the Nginx Proxy Manager host with scheme `http`, forward
-hostname `blog-bot`, and forward port `8765`. Docker DNS resolves that hostname
-only while both containers share this network.
+The deployment Compose file puts `blog-bot` on the stack's own `edge` network,
+which Compose creates and names after the project. `compose.tunnel.yaml` adds
+the Cloudflare Tunnel connector on that same network, and the tunnel route
+forwards to `http://blog-bot:8765`. Docker DNS resolves that hostname only
+while both containers share this network, and nothing is published on the
+host.
 
 The image workflow calls the Portainer redeploy webhook as a `POST`. If its
 public proxy returns a canonical-URL redirect, the workflow follows it while
@@ -347,7 +339,7 @@ served, not just labelled. It classifies a failure as one of:
 
 | Classification | Meaning | What to do |
 |---|---|---|
-| `stale-runtime` | `/healthz` never reached the expected SHA within the timeout. | Check the Portainer pull/recreate step and any reverse-proxy routing in front of the stack. |
+| `stale-runtime` | `/healthz` never reached the expected SHA within the timeout. | Check the Portainer pull/recreate step and the Cloudflare Tunnel route in front of the stack. |
 | `mixed-runtime` | `/healthz` alternated between revisions or instance IDs. | Multiple instances are serving traffic at once (an incomplete rolling replacement); investigate before retrying. |
 | `verification-credential` | `/healthz` matched, but MCP `initialize` returned 401/403. | `BLOG_MCP_DEPLOY_VERIFY_TOKEN` (a GitHub Actions secret) no longer matches the deployment's primary write bearer token; reconcile them. |
 | `unexpected-profile-or-catalog` | MCP initialized, but a required tool was missing, `blog_repo_status` reported `write: false`, or its revision didn't match `/healthz`'s. | Compare `blog_repo_status`'s reported `capabilityProfile` against what the deployment is supposed to grant; treat a runtime/catalog mismatch as a real defect, not a caching artifact. |

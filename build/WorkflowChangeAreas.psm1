@@ -230,6 +230,15 @@ $script:BlogMcpImagePattern = @(
     # doesn't exclude is still caught if this list falls behind.
 )
 
+# The deployment Compose files define the running stack alongside the image.
+# Portainer reads them from the deployed revision, and only a pushed image
+# deploys, so a change to either one has to build and deploy like an image
+# change. tools/blog-mcp/docker-compose.yml is local development only.
+$script:BlogMcpDeployPattern = @(
+    'docker-compose.yml'
+    'compose.tunnel.yaml'
+)
+
 # The classifier's own implementation is deliberately a member of every area
 # whose gate it could break if it silently misclassified itself.
 $script:ClassifierPattern = @(
@@ -263,9 +272,9 @@ $script:AreaDefinition = [ordered]@{
 
     site_deploy = $script:SiteDeployPattern
 
-    blog_mcp_image = $script:BlogMcpImagePattern
+    blog_mcp_image = $script:BlogMcpImagePattern + $script:BlogMcpDeployPattern
 
-    blog_mcp_test = $script:BlogMcpImagePattern + @(
+    blog_mcp_test = $script:BlogMcpImagePattern + $script:BlogMcpDeployPattern + @(
         'tools/blog-mcp/test/**'
         'tools/blog-mcp/vitest.config.*'
         'build/Test-BlogMcpImageContract.ps1'
@@ -294,8 +303,7 @@ $script:AreaDefinition = [ordered]@{
         '.github/workflows/blog-content.yml'
     ) + $script:ClassifierPattern
 
-    blog_mcp_compose = @(
-        'docker-compose.yml'
+    blog_mcp_compose = $script:BlogMcpDeployPattern + @(
         'tools/blog-mcp/docker-compose.yml'
         '**/.env.example'
         'tools/blog-mcp/.env.ci'

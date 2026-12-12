@@ -296,7 +296,9 @@ $matrixFixture = @(
     @{ Name = 'matrix/ui-readme-only'; Path = @('tools/blog-mcp/ui/README.md'); Expect = @('markdown_gate') }
     @{ Name = 'matrix/dockerfile'; Path = @('tools/blog-mcp/Dockerfile'); Expect = @('blog_mcp_test', 'blog_mcp_image') }
     @{ Name = 'matrix/entrypoint'; Path = @('tools/blog-mcp/docker-entrypoint.sh'); Expect = @('blog_mcp_test', 'blog_mcp_image') }
-    @{ Name = 'matrix/compose-root'; Path = @('docker-compose.yml'); Expect = @('blog_mcp_compose') }
+    # The deployment Compose files deploy, so they build and deploy like an image change.
+    @{ Name = 'matrix/compose-root'; Path = @('docker-compose.yml'); Expect = @('blog_mcp_test', 'blog_mcp_image', 'blog_mcp_compose') }
+    @{ Name = 'matrix/compose-tunnel'; Path = @('compose.tunnel.yaml'); Expect = @('blog_mcp_test', 'blog_mcp_image', 'blog_mcp_compose') }
     @{ Name = 'matrix/compose-local'; Path = @('tools/blog-mcp/docker-compose.yml'); Expect = @('blog_mcp_compose') }
     @{ Name = 'matrix/env-example'; Path = @('tools/blog-mcp/.env.example'); Expect = @('blog_mcp_compose') }
     @{ Name = 'matrix/artifact-script-only'; Path = @('build/Test-DocumentationArtifact.ps1'); Expect = @('site_verify') }
