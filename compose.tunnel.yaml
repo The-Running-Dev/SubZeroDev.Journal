@@ -1,5 +1,5 @@
-# Cloudflare Tunnel connector for the VPS. It joins the proxy network, where `blog-bot` lives, so nothing is
-# published on the host. TUNNEL_TOKEN comes from the stack environment (deploy/, OpenTofu). Layer it over
+# Cloudflare Tunnel connector for the VPS. It joins the stack's `edge` network, where `blog-bot` lives, so nothing
+# is published on the host. TUNNEL_TOKEN comes from the stack environment (deploy/, OpenTofu). Layer it over
 # docker-compose.yml.
 services:
   cloudflared:
@@ -16,10 +16,6 @@ services:
       driver: json-file
       options: { max-size: 10m, max-file: "3" }
     networks:
-      - proxy-net
+      - edge
     depends_on:
       - blog-bot
-
-networks:
-  proxy-net:
-    name: "${BLOG_MCP_PROXY_NETWORK:-proxy-net}"
