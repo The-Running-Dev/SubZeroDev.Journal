@@ -950,7 +950,12 @@ Applicable to output-affecting Docker inputs:
 - `tools/blog-mcp/Dockerfile` and `docker-entrypoint.sh`;
 - server `package.json`, lockfile, `tsconfig.json`, and `src/**`;
 - UI package files, TypeScript/Vite configuration, `index.html`, `public/**`,
-  and `src/**`.
+  and `src/**`;
+- the root deployment Compose files, `docker-compose.yml` and
+  `compose.tunnel.yaml`. They never enter the image, but Portainer reads them
+  from the deployed revision and only a pushed image deploys, so a change to
+  either one has to build and deploy. They are also `blog_mcp_test` inputs,
+  so the image job's `needs` still holds.
 
 Add a `.dockerignore` that excludes tests, local Compose files, documentation,
 plans, local environment files, coverage, caches, and build output. The
@@ -959,15 +964,16 @@ the Dockerfile's `COPY` instructions.
 
 ### 17.6 `blog_mcp_compose`
 
-Applicable to deployment/local runtime configuration without implying an
-image build:
+Applicable to deployment/local runtime configuration:
 
-- root `docker-compose.yml`;
+- root `docker-compose.yml` and `compose.tunnel.yaml`, which are also
+  `blog_mcp_image` inputs (17.5);
 - `tools/blog-mcp/docker-compose.yml`;
 - `.env.example` files and documented Compose defaults.
 
-This area runs `docker compose config` with non-secret fixture values. It does
-not publish an image or call a webhook.
+This area runs `docker compose config` with non-secret fixture values. On its
+own it does not publish an image or call a webhook: only the local Compose
+file and the `.env` fixtures are Compose-only.
 
 ### 17.7 `workflow_definition`
 
@@ -1001,7 +1007,8 @@ Target jobs:
    pass; no pull-request event can enter it.
 5. Stack redeployment runs only after a successful qualifying `main` image
    push. A
-   test-only, Compose-only, or documentation-only merge cannot call the
+   test-only, documentation-only, or local-Compose-only merge (the local
+   `tools/blog-mcp/docker-compose.yml` or `.env` fixtures) cannot call the
    webhook.
 6. A separate lightweight Compose job validates `blog_mcp_compose` paths.
 

@@ -339,7 +339,7 @@ served, not just labelled. It classifies a failure as one of:
 
 | Classification | Meaning | What to do |
 |---|---|---|
-| `stale-runtime` | `/healthz` never reached the expected SHA within the timeout. | Check the Portainer pull/recreate step and any reverse-proxy routing in front of the stack. |
+| `stale-runtime` | `/healthz` never reached the expected SHA within the timeout. | Check the Portainer pull/recreate step and the Cloudflare Tunnel route in front of the stack. |
 | `mixed-runtime` | `/healthz` alternated between revisions or instance IDs. | Multiple instances are serving traffic at once (an incomplete rolling replacement); investigate before retrying. |
 | `verification-credential` | `/healthz` matched, but MCP `initialize` returned 401/403. | `BLOG_MCP_DEPLOY_VERIFY_TOKEN` (a GitHub Actions secret) no longer matches the deployment's primary write bearer token; reconcile them. |
 | `unexpected-profile-or-catalog` | MCP initialized, but a required tool was missing, `blog_repo_status` reported `write: false`, or its revision didn't match `/healthz`'s. | Compare `blog_repo_status`'s reported `capabilityProfile` against what the deployment is supposed to grant; treat a runtime/catalog mismatch as a real defect, not a caching artifact. |
