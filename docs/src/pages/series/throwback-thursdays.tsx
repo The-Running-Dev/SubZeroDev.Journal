@@ -28,6 +28,13 @@ export default function ThrowbackThursdays(): React.JSX.Element {
           description:
             'A hand-built 2019 NHS job exercise becomes two applications, six .NET projects, thirty-six tests, and a 2026 architectural audit of a 907-byte CSV file.',
           href: '/fifteen-patients-two-repositories-six-projects-and-the-fbi/'
+        },
+        {
+          label: 'Exhibit 004',
+          title: 'I Was Apparently Taking Too Long: The Ultimate Pipeline',
+          description:
+            'How the A-Team turned a probation-period YAML deployment demonstration into a collaborative delivery framework spanning 25 template entry points, hundreds of projects, and eighteen months of engineering.',
+          href: '/i-was-apparently-taking-too-long-the-ultimate-pipeline/'
         }
       ]}
     />
