@@ -14,6 +14,13 @@ export default function ThrowbackThursdays(): React.JSX.Element {
           description:
             'Eleven years later, an architectural audit of a ten-line interview exercise turned into an enterprise application.',
           href: '/enterprise-fizzbuzz/'
+        },
+        {
+          label: 'Exhibit 002',
+          title: 'I Gave a Rock an Inheritance Hierarchy',
+          description:
+            'A hand-built 2019 Rock Paper Scissors Lizard Spock demo survives a 2026 architectural audit, two identical rocks, and an enterprise-grade spelling mistake.',
+          href: '/i-gave-a-rock-an-inheritance-hierarchy/'
         }
       ]}
     />
