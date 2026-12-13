@@ -74,7 +74,8 @@
     "lucifer": "lucifer-chronicles",
     "ahead-of-the-rubric": "ahead-of-the-rubric",
     "well-why-not": "well-why-not",
-    "state-of-dev": "state-of-dev"
+    "state-of-dev": "state-of-dev",
+    "throwback-thursdays": "throwback-thursdays"
   },
   "collections": [
     {
@@ -139,6 +140,13 @@
       "href": "/series/well-why-not/",
       "description": "A simple question, a small experiment, and an unexpectedly substantial thing to maintain.",
       "start": "two-weeks-jones-escalated"
+    },
+    {
+      "id": "throwback-thursdays",
+      "title": "Throwback Thursdays",
+      "href": "/series/throwback-thursdays/",
+      "description": "Historical absurdities, archaeological expeditions into old code, and stories that have had years to become even funnier. Published on Thursdays, except when they aren't.",
+      "start": "enterprise-fizzbuzz"
     }
   ],
   "legacyTopics": [
