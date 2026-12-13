@@ -62,7 +62,7 @@ production build rejects undeclared tags.
 
 The Topics directory groups subjects using `docs/journal.config.json`. Add a
 new subject to both that configuration and `tags.yml`. Collection markers
-(`lucifer`, `ahead-of-the-rubric`, `well-why-not`, and `state-of-dev`) connect
+(`lucifer`, `ahead-of-the-rubric`, `well-why-not`, `state-of-dev`, and `throwback-thursdays`) connect
 posts to Chronicles; they are separate from subject browsing. `absurd` is an
 optional tone index, not a default tag for personal stories. Retired tag URLs
 remain readable through the compatibility configuration.
