@@ -21,6 +21,13 @@ export default function ThrowbackThursdays(): React.JSX.Element {
           description:
             'A hand-built 2019 Rock Paper Scissors Lizard Spock demo survives a 2026 architectural audit, two identical rocks, and an enterprise-grade spelling mistake.',
           href: '/i-gave-a-rock-an-inheritance-hierarchy/'
+        },
+        {
+          label: 'Exhibit 003',
+          title: 'Fifteen Patients, Two Repositories, Six Projects, and the FBI',
+          description:
+            'A hand-built 2019 NHS job exercise becomes two applications, six .NET projects, thirty-six tests, and a 2026 architectural audit of a 907-byte CSV file.',
+          href: '/fifteen-patients-two-repositories-six-projects-and-the-fbi/'
         }
       ]}
     />
