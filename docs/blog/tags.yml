@@ -227,3 +227,8 @@ sport-play:
   label: "Sport and Play"
   permalink: /sport-play
   description: "Participation, competition and games as lived experiences; keep game development separate."
+
+throwback-thursdays:
+  label: "Throwback Thursdays"
+  permalink: /throwback-thursdays
+  description: "Historical stories, old code, questionable decisions, and the archaeological evidence that they actually happened."
