@@ -19,6 +19,7 @@
     { "id": "building-the-blog", "path": "docs/src/pages/series/building-the-blog.tsx", "match": { "tags": ["blog-publishing"] } },
     { "id": "docker", "path": "docs/src/pages/series/docker.tsx", "match": { "tags": ["docker"] } },
     { "id": "state-of-dev", "path": "docs/src/pages/series/state-of-dev.tsx", "match": { "slugPrefix": "state-of-dev-" } },
+    { "id": "throwback-thursdays", "path": "docs/src/pages/series/throwback-thursdays.tsx", "match": { "tags": ["throwback-thursdays"] } },
     { "id": "game-engine", "path": "docs/src/pages/projects/game-engine.tsx", "match": {} }
   ]
 }
