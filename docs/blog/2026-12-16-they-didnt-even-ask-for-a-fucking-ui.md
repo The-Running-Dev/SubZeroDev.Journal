@@ -250,6 +250,14 @@ Underneath him, the application displayed the URL, the original description, a f
 
 I have screenshots of the application before and after the submission. The returned event is timestamped December 16, 2026.
 
+**Exhibit F.1 — Before submission, December 16, 2026.** The original UI with the sample image URL and description filled in, and no image returned yet.
+
+![Image Event UI before submitting the sample dog image, showing the input fields and No Images Found](./assets/exhibit-007/before-submission-2026-12-16.webp)
+
+**Exhibit F.2 — After submission, December 16, 2026.** The dog appears, with a recorded update at 9:51:57 PM and an hourly event count of one.
+
+![Image Event UI after submitting the sample dog image, showing the dog in glasses and a checked hat, the timestamp 12/16/2026 9:51:57 PM, and Events in Last Hour: 1](./assets/exhibit-007/after-submission-2026-12-16.webp)
+
 [Exhibit F — Original demo, still available for inspection](https://the-running-dev.github.io/Demo-ImageEventProcessor/).
 
 Almost two years after the interview, I can still interact with the application I built to demonstrate my work to a company that ultimately didn't employ me.
