@@ -56,6 +56,13 @@ export default function ThrowbackThursdays(): React.JSX.Element {
           description:
             'A commercial network-assurance application becomes the evidence of competence that disqualified its author from a UK advertising agency interview.',
           href: '/the-inadmissible-evidence-of-competence/'
+        },
+        {
+          label: 'Exhibit 009',
+          title: 'All This, Just to Recommend a Fucking Sweater',
+          description:
+            'A hand-built 2017 interview exercise becomes an AWS Lambda service, an Angular application, and an absurdly complete infrastructure for recommending clothes.',
+          href: '/all-this-just-to-recommend-a-fucking-sweater/'
         }
       ]}
     />
