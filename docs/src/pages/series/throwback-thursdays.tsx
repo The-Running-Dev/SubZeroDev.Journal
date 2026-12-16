@@ -28,6 +28,13 @@ export default function ThrowbackThursdays(): React.JSX.Element {
           description:
             'A hand-built 2019 NHS job exercise becomes two applications, six .NET projects, thirty-six tests, and a 2026 architectural audit of a 907-byte CSV file.',
           href: '/fifteen-patients-two-repositories-six-projects-and-the-fbi/'
+        },
+        {
+          label: 'Exhibit 005',
+          title: 'Three Cats, Nine Stages, and a Probation Period',
+          description:
+            'A 2019 probation exercise becomes a distributed architecture for three cats, and lays the groundwork for an enterprise deployment pipeline.',
+          href: '/three-cats-nine-stages-and-a-probation-period/'
         }
       ]}
     />
