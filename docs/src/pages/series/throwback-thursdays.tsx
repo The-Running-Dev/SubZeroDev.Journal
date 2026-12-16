@@ -42,6 +42,13 @@ export default function ThrowbackThursdays(): React.JSX.Element {
           description:
             "A timed 2019 Derivco interview exercise becomes a recursive menu, three .NET projects, and a retrospective on artificial coding deadlines.",
           href: '/you-have-sixty-minutes/'
+        },
+        {
+          label: 'Exhibit 007',
+          title: "They Didn't Even Ask for a Fucking UI",
+          description:
+            'A 2025 interview exercise becomes a .NET API, an unsolicited Angular UI, and a dog still making appearances nearly two years later.',
+          href: '/they-didnt-even-ask-for-a-fucking-ui/'
         }
       ]}
     />
