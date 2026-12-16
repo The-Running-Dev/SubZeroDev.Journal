@@ -35,6 +35,13 @@ export default function ThrowbackThursdays(): React.JSX.Element {
           description:
             'A 2019 probation exercise becomes a distributed architecture for three cats, and lays the groundwork for an enterprise deployment pipeline.',
           href: '/three-cats-nine-stages-and-a-probation-period/'
+        },
+        {
+          label: 'Exhibit 006',
+          title: 'You Have Sixty Minutes',
+          description:
+            "A timed 2019 Derivco interview exercise becomes a recursive menu, three .NET projects, and a retrospective on artificial coding deadlines.",
+          href: '/you-have-sixty-minutes/'
         }
       ]}
     />
