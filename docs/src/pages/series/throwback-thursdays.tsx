@@ -49,6 +49,13 @@ export default function ThrowbackThursdays(): React.JSX.Element {
           description:
             'A 2025 interview exercise becomes a .NET API, an unsolicited Angular UI, and a dog still making appearances nearly two years later.',
           href: '/they-didnt-even-ask-for-a-fucking-ui/'
+        },
+        {
+          label: 'Exhibit 008',
+          title: 'The Inadmissible Evidence of Competence',
+          description:
+            'A commercial network-assurance application becomes the evidence of competence that disqualified its author from a UK advertising agency interview.',
+          href: '/the-inadmissible-evidence-of-competence/'
         }
       ]}
     />
