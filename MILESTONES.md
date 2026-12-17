@@ -1,6 +1,6 @@
-# SubZeroDev Blog Milestones
+# SubZeroDev Journal Milestones
 
-This plan tracks deployable outcomes for the blog. A milestone is complete only
+This plan tracks deployable outcomes for the Journal. A milestone is complete only
 when its pull-request checks pass and its representative public routes are
 verified after deployment.
 

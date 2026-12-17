@@ -1,14 +1,14 @@
-# SubZeroDev Blog
+# SubZeroDev Journal
 
-The source repository for the SubZeroDev technical blog at
-[blog.subzerodev.com](https://blog.subzerodev.com/).
+The source repository for the SubZeroDev Journal, a blog about life, software,
+and everything in between, at [blog.subzerodev.com](https://blog.subzerodev.com/).
 
 ## Status
 
-The site now includes its first published post and the authoring workflow for
-future posts. It currently owns the blog's content, project documentation, and
-publishing configuration; additional application features will be added only
-when their source and validation exist here.
+The site publishes the Journal's posts, Chronicles (curated reading paths),
+Topics, and project narratives, with a searchable index, a reading layout, and
+full-screen diagrams. This repository owns the content, project documentation,
+the discovery and layout overlay, and the publishing configuration.
 
 ## Blog
 

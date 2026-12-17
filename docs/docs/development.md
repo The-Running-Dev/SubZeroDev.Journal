@@ -23,6 +23,11 @@ example `YYYY-MM-DD-post-slug.md`. Each post needs front matter with `title`,
 Post slugs are served directly below the site root. A post with
 `slug: example` is published at `/example/`.
 
+## Local Preview
+
+Run `./docs.ps1` and open `http://localhost:3000/`. See
+[Getting Started](./getting-started.md) for what needs a rebuild.
+
 ## Validation
 
 Run the documentation gate:

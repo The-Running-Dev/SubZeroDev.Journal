@@ -1,5 +1,6 @@
 import React, { type ReactNode } from 'react';
 import Link from '@docusaurus/Link';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import NavbarContent from '@theme/Navbar/Content';
 import NavbarLayout from '@theme/Navbar/Layout';
 import ReadingControls from './ReadingControls';
@@ -10,19 +11,31 @@ import ReadingControls from './ReadingControls';
  * kept local so the blog does not gain a runtime dependency on the apex site.
  */
 export default function Navbar(): ReactNode {
+  const { siteConfig } = useDocusaurusContext();
+  const ecosystemLinks = siteConfig.customFields?.ecosystemLinks as Array<{ href: string; label: string }>;
+
   return (
     <header className="site-masthead">
       <div className="site-masthead__frame">
         <div className="site-masthead__stack">
           <div className="site-masthead__identity-row">
             <div className="site-masthead__identity">
-              <Link className="site-masthead__brand" href="https://subzerodev.com/">
-                SubZeroDev
+              <Link className="site-masthead__brand" href="/">
+                SubZeroDev Journal
               </Link>
               <p className="site-masthead__meta">Professional uncertainty since 2026.</p>
               <p className="site-masthead__slogan">Well… Why not?</p>
             </div>
-            <ReadingControls />
+            <div className="site-masthead__aside">
+              <nav className="site-masthead__ecosystem" aria-label="SubZeroDev sites">
+                {ecosystemLinks.map((link) => (
+                  <Link key={link.href} className="navbar__link" href={link.href}>
+                    {link.label}
+                  </Link>
+                ))}
+              </nav>
+              <ReadingControls />
+            </div>
           </div>
           <NavbarLayout>
             <NavbarContent />

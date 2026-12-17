@@ -9,33 +9,19 @@ import type * as Preset from '@docusaurus/preset-classic';
  * Site identity and route contract for the custom-domain deployment.
  */
 
-// The masthead's right-aligned outbound group and the footer's link row are
-// the same four links to the same destinations -- one source list so an edit
-// to a URL or label can't update one and silently miss the other.
-const ecosystemLinks: Array<{ href: string; label: string; className?: string }> = [
-  {
-    href: 'https://subzerodev.com/',
-    label: 'SubZeroDev.com'
-  },
-  {
-    href: 'https://blog.subzerodev.com/',
-    label: 'Journal',
-    className: 'site-masthead__ecosystem-active'
-  },
-  {
-    href: 'https://github.com/The-Running-Dev?tab=repositories',
-    label: 'Projects'
-  },
-  {
-    href: 'https://portfolio.subzerodev.com/',
-    label: 'Portfolio'
-  }
+// The sibling sites, shown at the top right of the masthead and mirrored in the
+// footer -- one source list so an edit to a URL or label reaches both.
+const ecosystemLinks: Array<{ href: string; label: string }> = [
+  { href: 'https://subzerodev.com/', label: 'SubZeroDev.com' },
+  { href: 'https://github.com/The-Running-Dev?tab=repositories', label: 'GitHub' },
+  { href: 'https://portfolio.subzerodev.com/', label: 'Portfolio' }
 ];
 
 const config: Config = {
   title: 'SubZeroDev Journal',
   tagline: 'Life, software, and the things that happen in between.',
   url: 'https://blog.subzerodev.com',
+  customFields: { ecosystemLinks },
   baseUrl: '/',
   onBrokenLinks: 'throw',
   markdown: {
@@ -120,13 +106,13 @@ const config: Config = {
     },
     navbar: {
       items: [
-        { to: '/journal/', position: 'left', label: 'Journal' },
-        { to: '/chronicles/', position: 'left', label: 'Chronicles' },
-        { to: '/tags/', position: 'left', label: 'Topics' },
-        { to: '/projects/', position: 'left', label: 'Projects' },
+        { to: '/', position: 'left', label: 'Home', activeBaseRegex: '^/$' },
+        { to: '/journal/', position: 'left', label: 'Journal', activeBaseRegex: '^/(journal|archive)/' },
+        { to: '/chronicles/', position: 'left', label: 'Chronicles', activeBaseRegex: '^/(chronicles|series)/' },
+        { to: '/tags/', position: 'left', label: 'Topics', activeBaseRegex: '^/tags/' },
+        { to: '/projects/', position: 'left', label: 'Projects', activeBaseRegex: '^/projects/' },
         { to: '/about/', position: 'left', label: 'About' },
-        { type: 'docSidebar', sidebarId: 'docs', position: 'left', label: 'Docs' },
-        ...ecosystemLinks.map((link) => ({ ...link, position: 'right' as const }))
+        { type: 'docSidebar', sidebarId: 'docs', position: 'left', label: 'Docs' }
       ]
     },
     // Enable persisted theme choices; the Navbar/ColorModeToggle overlay
@@ -136,13 +122,12 @@ const config: Config = {
       disableSwitch: false,
       respectPrefersColorScheme: false
     },
-    // Mirrors the masthead's outbound group (same four links, same active
-    // marker) so the ecosystem row survives a scroll to the bottom of a
-    // long post. No quote or copyright: apexFooterQuote is apex-authored
-    // prose with no claim on this repository.
+    // Home plus the masthead's sibling sites, so both survive a scroll to the
+    // bottom of a long post. No quote or copyright: apexFooterQuote is
+    // apex-authored prose with no claim on this repository.
     footer: {
       style: 'dark',
-      links: ecosystemLinks
+      links: [{ to: '/', label: 'Home' }, ...ecosystemLinks]
     }
   } satisfies Preset.ThemeConfig
 };
