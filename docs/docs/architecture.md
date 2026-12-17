@@ -13,9 +13,9 @@ to own its content, routes, and deployment settings.
 
 | Route | Source | Ownership |
 | --- | --- | --- |
-| `/` | `JournalHome.tsx` and generated post metadata | Journal discovery home |
-| `/journal/` | `JournalDiscovery/Journal.tsx` | Searchable publication-order index |
-| `/chronicles/` | `journal.config.json` and curated hub pages | Connected reading paths |
+| `/` | `JournalHome.tsx` and generated post metadata | Sectioned home: Latest, the Stories and Software streams, Chronicles, and Topics |
+| `/journal/` | `JournalDiscovery/Journal.tsx` | Searchable publication-order index; `?stream=stories` or `?stream=software` filters it |
+| `/chronicles/` | `journal.config.json` and curated hub pages | Connected reading paths, grouped by stream |
 | `/projects/` | `JournalDiscovery/index.tsx` | Game Engine and Neo project directory |
 | `/<slug>/` | Markdown under `docs/blog/` | Authored blog post |
 | `/archive/` | Docusaurus blog archive | Chronological discovery |
@@ -31,6 +31,32 @@ Docusaurus post metadata. `docs/journal.config.json` owns presentation groups,
 Chronicle starting points, and compatibility indexes for retired tags. Topic
 groups add no required post fields. Curated hub entries remain in their page
 source under `docs/src/pages/`.
+
+## Streams and Discovery Data
+
+Every post belongs to one of two streams, **Stories** (life) or **Software**
+(projects and engineering). `docs/journal.config.json` decides which:
+
+- `streams.collectionStreams` maps each collection (Chronicle) to a stream;
+- `streams.softwareTopics` lists topics that mark a post as Software;
+- `streams.overrides` pins individual post slugs to a stream.
+
+The plugin fails the build when a collection has no stream, so a new Chronicle
+cannot be published without one.
+
+## Layout Overlay
+
+The site keeps its own theme overrides under `docs/src/theme/`:
+
+| Component | Owns |
+| --- | --- |
+| `Navbar/` | The two-row masthead (SubZeroDev Journal identity and ecosystem links, then the menu and search) and the reading controls: text size and theme |
+| `BlogLayout/` | Post-page columns. Recent posts and Contents are collapsible; Focus mode (on by default) collapses both while the bar above the post keeps them one click away |
+| `Mermaid/` | Diagrams fit the column and open full screen with pan and zoom; the frame is refit after render so edges are not clipped |
+
+The page gutter, reading width (about 82 characters of prose, with diagrams,
+tables, and code at full width), and masthead are styled in
+`docs/src/css/custom.css`.
 
 ## Build Boundary
 

@@ -4,12 +4,12 @@
 
 ## Project identity and boundary
 
-This repository owns the SubZeroDev Blog site at
+This repository owns the SubZeroDev Journal site at
 `https://blog.subzerodev.com/`, its authored documentation, and its GitHub Pages
 delivery configuration. It does not own the shared Docusaurus runtime; that is
 provided by the immutable `ghcr.io/the-running-dev/docs-template` image.
 
-The blog is published at the site root. Do not describe additional application
+The Journal is published at the site root. Do not describe additional application
 features as implemented until their source and validation exist here.
 
 Lessons learned the hard way live in [`agent.md`](agent.md) — read it after this

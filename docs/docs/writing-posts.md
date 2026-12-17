@@ -62,10 +62,15 @@ production build rejects undeclared tags.
 
 The Topics directory groups subjects using `docs/journal.config.json`. Add a
 new subject to both that configuration and `tags.yml`. Collection markers
-(`lucifer`, `ahead-of-the-rubric`, `well-why-not`, `state-of-dev`, and `throwback-thursdays`) connect
-posts to Chronicles; they are separate from subject browsing. `absurd` is an
+(for example `lucifer`, `ahead-of-the-rubric`, `well-why-not`, `state-of-dev`, and
+`throwback-thursdays`; the full list is `collections` in `journal.config.json`)
+connect posts to Chronicles; they are separate from subject browsing. `absurd` is an
 optional tone index, not a default tag for personal stories. Retired tag URLs
 remain readable through the compatibility configuration.
+
+Every collection must also be assigned a stream (`Stories` or `Software`) in
+`streams.collectionStreams`; the build fails otherwise. A post's stream follows
+its collection, then its topics, and `streams.overrides` can pin a single slug.
 
 Chronicles are curated reading paths. Update the appropriate hub page when a
 new entry belongs in one, rather than assuming a shared subject creates a

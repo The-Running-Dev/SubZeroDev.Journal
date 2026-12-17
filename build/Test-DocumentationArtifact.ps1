@@ -6,7 +6,7 @@ Validates discovery routes and feeds in a production documentation artifact.
 Checks the route contract that only exists after a production Docusaurus build:
 canonical and compatibility pages, the archive, the tag index and every
 predefined tag page, and the RSS and Atom feeds. It also proves that the
-Journal identity is rendered without changing the SubZeroDev masthead brand,
+Journal identity is rendered with the SubZeroDev Journal masthead brand,
 and that the authoring template was excluded from blog discovery.
 #>
 [CmdletBinding()]
@@ -193,14 +193,16 @@ $mastheadRequiredText = @(
     'class="site-masthead__frame"',
     'class="site-masthead__stack"',
     'class="site-masthead__rule"',
-    '>SubZeroDev</a>',
+    '>SubZeroDev Journal</a>',
     'Professional uncertainty since 2026.',
     'Well… Why not?',
     'https://subzerodev.com/',
     '>SubZeroDev.com<',
-    'https://blog.subzerodev.com/',
     'https://github.com/The-Running-Dev?tab=repositories',
     'https://portfolio.subzerodev.com/',
+    '>GitHub<',
+    '>Portfolio<',
+    '>Home</a>',
     '>Journal</a>',
     '>Topics</a>',
     '>Chronicles</a>',
@@ -211,24 +213,25 @@ $mastheadRequiredText = @(
 
 $representativeRoutes = @('index.html', 'lucifer-discovers-recursive-bureaucracy/index.html', 'about/index.html', 'docs/index.html')
 
-# The footer bar mirrors the masthead's outbound group on the same
+# The footer bar mirrors the masthead's sibling sites, plus Home, on the same
 # representative routes, so a Docusaurus theme upgrade or a reverted config
 # edit cannot silently collapse it back to its previous empty state. Checked
-# against the <footer> element's own markup, not the whole page -- the four
+# against the <footer> element's own markup, not the whole page -- the sibling
 # links are also required page-wide by $mastheadRequiredText, so a page-wide
 # check here couldn't tell a correctly-populated footer from an empty one.
 $footerLinkText = @(
     'https://subzerodev.com/',
     '>SubZeroDev.com<',
-    'https://blog.subzerodev.com/',
+    '>GitHub<',
     'https://github.com/The-Running-Dev?tab=repositories',
     'https://portfolio.subzerodev.com/'
 )
 
 # Match the destination and label on the same anchor, within each landmark.
-# A footer-only rename must not hide a stale masthead label (or vice versa).
-$journalLinkPattern = '<a\b[^>]*\bhref="https://blog\.subzerodev\.com/"[^>]*>Journal(?=<)'
-$oldBlogLinkPattern = '<a\b[^>]*\bhref="https://blog\.subzerodev\.com/"[^>]*>Blog(?=<)'
+# The front page is linked as Home; the sibling-site groups must not point back
+# at this site under its old Journal or Blog labels.
+$homeLinkPattern = '<a\b[^>]*\bhref="/"[^>]*>Home(?=<)'
+$selfLinkPattern = '<a\b[^>]*\bhref="https://blog\.subzerodev\.com/"[^>]*>(Journal|Blog)(?=<)'
 
 foreach ($route in $representativeRoutes) {
     $content = Get-ArtifactContent -RelativePath $route
@@ -241,8 +244,8 @@ foreach ($route in $representativeRoutes) {
     }
     $masthead = $Matches[0]
     Assert-Content -Content $masthead -ExpectedText $mastheadRequiredText -Label "documentation artifact '$route' masthead"
-    if ($masthead -cnotmatch $journalLinkPattern -or $masthead -cmatch $oldBlogLinkPattern) {
-        throw "Expected documentation artifact '$route' masthead to link to the Journal at the existing domain."
+    if ($masthead -cnotmatch $homeLinkPattern -or $masthead -cmatch $selfLinkPattern) {
+        throw "Expected documentation artifact '$route' masthead to link to the front page as Home."
     }
 
     # Blog list pages also render a per-article <footer> (post tags), which a
@@ -254,8 +257,8 @@ foreach ($route in $representativeRoutes) {
     }
     $footer = $Matches[1]
     Assert-Content -Content $footer -ExpectedText $footerLinkText -Label "documentation artifact '$route' footer"
-    if ($footer -cnotmatch $journalLinkPattern -or $footer -cmatch $oldBlogLinkPattern) {
-        throw "Expected documentation artifact '$route' footer to link to the Journal at the existing domain."
+    if ($footer -cnotmatch $homeLinkPattern -or $footer -cmatch $selfLinkPattern) {
+        throw "Expected documentation artifact '$route' footer to link to the front page as Home."
     }
 }
 
@@ -277,7 +280,7 @@ Assert-ArtifactContent -RelativePath 'index.html' -ExpectedText @(
 )
 
 # Discovery must render useful content without JavaScript as well.
-Assert-ArtifactContent -RelativePath 'index.html' -ExpectedText @('Life, software, and everything in between.', 'Recent entries', 'A few places to start')
+Assert-ArtifactContent -RelativePath 'index.html' -ExpectedText @('Life, software, and everything in between.', 'Latest', 'Follow a Chronicle', 'New here?')
 Assert-ArtifactContent -RelativePath 'journal/index.html' -ExpectedText @('Find an entry', 'Archive by year', 'entries')
 Assert-ArtifactContent -RelativePath 'chronicles/index.html' -ExpectedText @('Discount Store Marcus Aurelius', 'Vehicle History', 'Lucifer Chronicles')
 Assert-ArtifactContent -RelativePath 'projects/index.html' -ExpectedText @('Game Engine', 'Neo')

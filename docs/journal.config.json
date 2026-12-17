@@ -70,6 +70,25 @@
     "absurd",
     "recipes"
   ],
+  "streams": {
+    "softwareTopics": ["development", "ai", "llm", "ai-assisted-engineering", "automation", "architecture", "workflow", "projects-as-code", "gitops", "mcp", "knowledge-management", "blog-publishing", "game-engine", "docker", "windows", "docusaurus", "react", "markdown", "determinism", "privacy", "security"],
+    "collectionStreams": {
+      "lucifer-chronicles": "stories",
+      "discount-store-marcus-aurelius": "stories",
+      "vehicle-history": "stories",
+      "ahead-of-the-rubric": "stories",
+      "well-why-not": "stories",
+      "ai-assisted-engineering": "software",
+      "building-the-blog": "software",
+      "docker": "software",
+      "state-of-dev": "software",
+      "throwback-thursdays": "software"
+    },
+    "overrides": {
+      "one-employee-enterprise-problems": "stories"
+    }
+  },
+  "featuredCollections": ["lucifer-chronicles", "discount-store-marcus-aurelius", "vehicle-history", "ai-assisted-engineering"],
   "collectionTags": {
     "lucifer": "lucifer-chronicles",
     "ahead-of-the-rubric": "ahead-of-the-rubric",

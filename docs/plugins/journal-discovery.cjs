@@ -23,6 +23,19 @@ module.exports = function journalDiscovery({ siteDir }) {
         }))
         .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
       const bySlug = new Map(posts.map((post) => [post.slug, post]));
+      // Each entry belongs to one stream: its Chronicle decides first, then a
+      // software topic, then an explicit override; everything else is a story.
+      const software = new Set(config.streams.softwareTopics);
+      const titleOf = new Map(config.collections.map((c) => [c.id, c.title]));
+      for (const post of posts) {
+        const collectionId = post.tagKeys.map((key) => config.collectionTags[key]).find(Boolean);
+        const fromCollection = collectionId && config.streams.collectionStreams[collectionId];
+        post.stream = config.streams.overrides[post.slug] || fromCollection || (post.tagKeys.some((key) => software.has(key)) ? 'software' : 'stories');
+        post.label = (collectionId && titleOf.get(collectionId)) || (post.tags.find((t) => !Object.keys(config.collectionTags).some((k) => t.permalink.replace(/\/$/, '').endsWith('/' + k))) || post.tags[0] || {}).label || '';
+      }
+      for (const slug of Object.keys(config.streams.overrides)) if (!bySlug.has(slug)) throw new Error(`Stream override has no entry: ${slug}`);
+      for (const collection of config.collections) if (!config.streams.collectionStreams[collection.id]) throw new Error(`Chronicle has no stream: ${collection.id}`);
+      for (const id of config.featuredCollections) if (!titleOf.has(id)) throw new Error(`Unknown featured Chronicle: ${id}`);
       const topicMap = new Map();
       for (const post of posts) {
         for (let i = 0; i < post.tagKeys.length; i++) {
@@ -45,7 +58,9 @@ module.exports = function journalDiscovery({ siteDir }) {
         posts,
         topicGroups: config.topicGroups.map((group) => ({ title: group.title, topics: group.keys.map((key) => topicMap.get(key)) })),
         otherTopics: config.otherTopics.map((key) => topicMap.get(key)),
-        collections: config.collections,
+        collections: config.collections.map((c) => ({ ...c, stream: config.streams.collectionStreams[c.id] })),
+        featuredCollections: config.featuredCollections.map((id) => config.collections.find((c) => c.id === id)),
+        latestStateOfDev: posts.find((post) => post.tagKeys.includes('state-of-dev')) || null,
         collectionTags: config.collectionTags,
         startingPoints: config.startingPoints.map((slug) => bySlug.get(slug))
       };
