@@ -206,7 +206,7 @@ $mastheadRequiredText = @(
     '>Journal</a>',
     '>Topics</a>',
     '>Chronicles</a>',
-    '>Projects</a>',
+    '>Narratives</a>',
     '>About</a>',
     '>Docs</a>'
 )

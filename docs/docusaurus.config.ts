@@ -110,7 +110,7 @@ const config: Config = {
         { to: '/journal/', position: 'left', label: 'Journal', activeBaseRegex: '^/(journal|archive)/' },
         { to: '/chronicles/', position: 'left', label: 'Chronicles', activeBaseRegex: '^/(chronicles|series)/' },
         { to: '/tags/', position: 'left', label: 'Topics', activeBaseRegex: '^/tags/' },
-        { to: '/projects/', position: 'left', label: 'Projects', activeBaseRegex: '^/projects/' },
+        { to: '/projects/', position: 'left', label: 'Narratives', activeBaseRegex: '^/projects/' },
         { to: '/about/', position: 'left', label: 'About' },
         { type: 'docSidebar', sidebarId: 'docs', position: 'left', label: 'Docs' }
       ]

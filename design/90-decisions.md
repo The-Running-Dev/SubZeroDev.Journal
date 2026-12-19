@@ -9,6 +9,14 @@ Append-only. Newest at the top. The rejected alternatives are the point — with
 
 ---
 
+### 2026-12-19 — Journal's Projects page becomes "Narratives"; Portfolio owns the single Projects destination
+Context: The CV and portfolio move to a standalone `portfolio.subzerodev.com`, whose Projects page is the one Projects destination across the three SubZeroDev sites. The Journal's `/projects/` page (Game Engine hub, the Neo brief) holds project *narratives* — journal entries behind things being built — and would otherwise collide with that label.
+Chosen: The navbar item and page title read "Narratives". The route stays `/projects/` and `/projects/<id>/` for collections of kind `project`, so every existing URL keeps working and no redirect is introduced. The brand stays "SubZeroDev Journal". The ecosystem row already links Portfolio to `https://portfolio.subzerodev.com/`; it is not changed here. The masthead itself is to come from the shared masthead package; this entry does not depend on it, and the local translation is replaced when the package's first release is adopted.
+Rejected: **Rename the route to `/narratives/`** — breaks the brief's "every existing URL keeps working" and needs a redirect added only for naming. **Keep the label "Projects"** — two different Projects destinations across sibling sites. **Drop the page and link to Portfolio's Projects** — the narratives are journal content that has no home there.
+Reversibility: cheap
+
+---
+
 ### 2026-10-08 — Red-team corrections: `related` beats rules, rules gain `suggest`/`apply`, `href` widens, sections carry entries
 Context: A red-team review of PR #228 by another vendor's model, made at `36c9719`, found four P2 defects and one CI gap. Each was confirmed against the code. This entry amends the related entries below, which were written in the same PR.
 1. A `related` entry matching the collection's rule would have become a member, and listing it in `exclude` too is a validation error.

@@ -91,7 +91,7 @@ Reader discovery is published at:
 
 - `/journal/` for the searchable publication-order index;
 - `/chronicles/` for reading paths;
-- `/projects/` for project narratives;
+- `/projects/` for project narratives (labelled "Narratives" in the navigation);
 - `/archive/` for the chronological archive;
 - `/tags/` for grouped Topics;
 - `/tags/<tag-permalink>/` for a tag's posts;
