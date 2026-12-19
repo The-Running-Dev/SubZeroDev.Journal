@@ -153,7 +153,7 @@ export function Chronicles(): React.JSX.Element {
 
 export function Projects(): React.JSX.Element {
   return (
-    <Page title="Projects" description="Things being built, and the journal entries behind them. Each project has its own starting point and a trail of decisions, experiments, and occasional escalation.">
+    <Page title="Narratives" description="Things being built, and the journal entries behind them. Each project has its own starting point and a trail of decisions, experiments, and occasional escalation.">
       <div className="journal-collections">
         <article><h2><Link to="/projects/game-engine/">Game Engine</Link></h2><p>Reusable game systems, an expanding engine, and the Lucifer Chronicles game concept that emerged along the way.</p><Link to="/projects/game-engine/">Explore the project</Link></article>
         <article><h2><Link to="/the-absurd-adventures-of-neo/">The Absurd Adventures of Neo</Link></h2><p>A creative project brief: premise, character, and the world around Neo.</p><Link to="/the-absurd-adventures-of-neo/">Read the project brief</Link></article>

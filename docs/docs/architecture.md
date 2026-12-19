@@ -16,7 +16,7 @@ to own its content, routes, and deployment settings.
 | `/` | `JournalHome.tsx` and generated post metadata | Sectioned home: Latest, the Stories and Software streams, Chronicles, and Topics |
 | `/journal/` | `JournalDiscovery/Journal.tsx` | Searchable publication-order index; `?stream=stories` or `?stream=software` filters it |
 | `/chronicles/` | `journal.config.json` and curated hub pages | Connected reading paths, grouped by stream |
-| `/projects/` | `JournalDiscovery/index.tsx` | Game Engine and Neo project directory |
+| `/projects/` | `JournalDiscovery/index.tsx` | Narratives page: Game Engine and Neo project directory (route keeps its path; labelled "Narratives") |
 | `/<slug>/` | Markdown under `docs/blog/` | Authored blog post |
 | `/archive/` | Docusaurus blog archive | Chronological discovery |
 | `/tags/` | `tags.yml` and `journal.config.json` | Topics grouped by subject |
