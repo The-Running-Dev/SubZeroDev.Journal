@@ -89,6 +89,12 @@ export default function AiAssistedEngineering(): React.JSX.Element {
           href: "/i-made-codex-shut-the-fuck-up-too/",
           label: "In practice"
         },
+        {
+          label: 'Journal',
+          title: "I Didn't Plan Any of This",
+          description: 'How a question about an old computer game turned into a game engine, and how developing with AI forced me to build an entirely new engineering methodology.',
+          href: '/i-didnt-plan-any-of-this/'
+        },
       ]}
     />
   );
