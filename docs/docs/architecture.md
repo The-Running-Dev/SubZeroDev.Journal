@@ -58,6 +58,29 @@ The page gutter, reading width (about 82 characters of prose, with diagrams,
 tables, and code at full width), and masthead are styled in
 `docs/src/css/custom.css`.
 
+## Clean Mode
+
+Visitors who arrive from `subzerodev.com` or any of its subdomains read the
+Journal with a list of words removed. Each post is still written once, and the
+removal happens in the visitor's browser.
+
+- `docs/clean-mode.json` holds the `referrers` (hosts, subdomains included)
+  and the `words` to remove. Matching is whole-word and ignores case, and a
+  trailing `'s` goes with the word.
+- `docs/plugins/clean-mode.cjs` inlines `docs/src/clean-mode/head.js` into
+  every page's `<head>`. The first visit from a listed host saves that host in
+  the visitor's `localStorage` under `subzerodev-journal-referrer`, so every
+  later page and visit stays clean whatever the source. There is no URL switch.
+- While clean mode starts, the page is hidden behind a spinner.
+  `docs/src/clean-mode/client.js` removes the words once React has hydrated,
+  then shows the page. Text that renders later, such as search results, is
+  cleaned as it appears.
+
+The words stay in URLs, in the search index, and in link-preview cards, which
+are built from the published HTML. To leave clean mode in your own browser,
+run `localStorage.removeItem('subzerodev-journal-referrer')` in the developer
+console.
+
 ## Build Boundary
 
 The `docs/` directory is copied over the shared template during a build.
