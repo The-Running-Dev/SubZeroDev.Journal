@@ -30,7 +30,7 @@ const config: Config = {
     }
   },
   i18n: { defaultLocale: 'en', locales: ['en'] },
-  plugins: ['./plugins/journal-discovery.cjs'],
+  plugins: ['./plugins/journal-discovery.cjs', './plugins/clean-mode.cjs'],
   themes: [
     '@docusaurus/theme-mermaid',
     [
