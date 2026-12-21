@@ -71,90 +71,13 @@ body {
 }
 
 /*
- * The blog's global identity is a local translation of SubZeroDev.com's
- * `composeApex` header and `bar` primitive. The apex remains canonical; this
- * overlay intentionally owns only the Docusaurus-specific markup and menu.
+ * The masthead's identity, ecosystem row, theme tokens and spacing come from
+ * subzerodev-platform-ui-masthead (see the Navbar swizzle). This file owns only
+ * the Docusaurus navbar that sits in the package's nav slot.
  */
-.site-masthead {
-  padding-top: 8px;
-  background: var(--bg);
-  color: var(--fg);
-}
-
-.site-masthead__frame {
-  padding: 0.75rem var(--page-gutter) 0;
-}
-
-.site-masthead__stack {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-}
-
-.site-masthead__identity-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.8rem 1.5rem;
-}
-
-.site-masthead__aside,
-.site-masthead__ecosystem {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem 1.25rem;
-}
-
-.site-masthead__identity {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  max-width: 880px;
-  margin-top: 0;
-}
-
-.site-masthead__brand {
-  width: fit-content;
-  max-width: 24ch;
-  color: var(--fg);
-  font-size: clamp(1.6rem, 2.5vw, 2rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  text-decoration: none;
-}
-
-.site-masthead__brand:hover,
-.site-masthead__brand:focus-visible {
-  color: var(--link);
-  text-decoration: underline;
-  text-decoration-thickness: 0.08em;
-  text-underline-offset: 0.2em;
-}
-
-.site-masthead__meta {
-  margin: 0;
-  color: var(--fg-muted);
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  letter-spacing: 0.1em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
-.site-masthead__slogan {
-  max-width: 40ch;
-  margin: 0;
-  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
-  letter-spacing: -0.01em;
-  line-height: 1.3;
-}
-
 /* The standard theme applies a fixed top bar. This masthead is deliberately
    in normal document flow so every route opens with the complete identity. */
-.site-masthead .navbar.navbar--fixed-top {
+.mh-masthead .navbar.navbar--fixed-top {
   position: static;
   box-sizing: content-box;
   width: 100%;
@@ -168,30 +91,23 @@ body {
   box-shadow: none;
 }
 
-.site-masthead .navbar__inner {
+.mh-masthead .navbar__inner {
   min-height: 0;
 }
 
-.site-masthead .navbar__items {
+.mh-masthead .navbar__items {
   flex-wrap: wrap;
   gap: clamp(0.5rem, 1.5vw, var(--space-0));
 }
 
-.site-masthead .navbar__items--right {
+.mh-masthead .navbar__items--right {
   margin-left: auto;
-}
-
-.site-masthead__rule {
-  width: 100%;
-  margin: 0;
-  border: 0;
-  border-top: 1px solid var(--rule);
 }
 
 /* Shared with the footer's outbound link row below (.footer .footer__link-item)
    -- same mono-uppercase-underline treatment, one place to change both. */
-.site-masthead .navbar__link,
-.site-masthead .navbar__item,
+.mh-masthead .navbar__link,
+.mh-masthead .navbar__item,
 .footer .footer__link-item {
   padding: 0;
   color: var(--link);
@@ -207,36 +123,36 @@ body {
   transition: color 120ms ease;
 }
 
-.site-masthead .navbar__link:hover,
-.site-masthead .navbar__link:focus-visible,
-.site-masthead .navbar__link--active,
+.mh-masthead .navbar__link:hover,
+.mh-masthead .navbar__link:focus-visible,
+.mh-masthead .navbar__link--active,
 .footer .footer__link-item:hover,
 .footer .footer__link-item:focus-visible {
   background: transparent;
   color: var(--fg);
 }
 
-.site-masthead .navbar__link:hover svg,
-.site-masthead .navbar__link:focus-visible svg,
-.site-masthead .navbar__link--active { font-weight: 700; }
+.mh-masthead .navbar__link:hover svg,
+.mh-masthead .navbar__link:focus-visible svg,
+.mh-masthead .navbar__link--active { font-weight: 700; }
 
-.site-masthead .navbar__link--active svg svg {
+.mh-masthead .navbar__link--active svg svg {
   fill: currentColor;
 }
 
 /* The apex header renders plain text links. Docusaurus adds an external-link
    glyph automatically; hiding it here keeps the shared link row identical.
    Applies to the footer's mirrored row too (.footer .footer__link-item). */
-.site-masthead .navbar__link > svg,
+.mh-masthead .navbar__link > svg,
 .footer .footer__link-item > svg {
   display: none;
 }
 
-.site-masthead .dropdown > .navbar__link::after {
+.mh-masthead .dropdown > .navbar__link::after {
   border-top-color: currentColor;
 }
 
-.site-masthead .dropdown__menu {
+.mh-masthead .dropdown__menu {
   min-width: max-content;
   margin-top: 0.55rem;
   border: 1px solid var(--rule);
@@ -245,7 +161,7 @@ body {
   box-shadow: none;
 }
 
-.site-masthead .dropdown__link {
+.mh-masthead .dropdown__link {
   color: var(--link);
   font-family: var(--font-mono);
   font-size: var(--step--1);
@@ -253,18 +169,18 @@ body {
   text-transform: uppercase;
 }
 
-.site-masthead .dropdown__link:hover,
-.site-masthead .dropdown__link:focus-visible,
-.site-masthead .dropdown__link--active {
+.mh-masthead .dropdown__link:hover,
+.mh-masthead .dropdown__link:focus-visible,
+.mh-masthead .dropdown__link--active {
   background: transparent;
   color: var(--fg);
 }
 
-.site-masthead .navbar-sidebar {
+.mh-masthead .navbar-sidebar {
   background: var(--bg);
 }
 
-.site-masthead .navbar-sidebar .menu__link {
+.mh-masthead .navbar-sidebar .menu__link {
   color: var(--link);
   font-family: var(--font-mono);
   font-size: var(--step--1);
@@ -272,22 +188,22 @@ body {
   text-transform: uppercase;
 }
 
-.site-masthead .navbar-sidebar .menu__link:hover,
-.site-masthead .navbar-sidebar .menu__link:focus-visible,
-.site-masthead .navbar-sidebar .menu__link--active {
+.mh-masthead .navbar-sidebar .menu__link:hover,
+.mh-masthead .navbar-sidebar .menu__link:focus-visible,
+.mh-masthead .navbar-sidebar .menu__link--active {
   background: transparent;
   color: var(--fg);
 }
 
-.site-masthead .navbar-sidebar__close {
+.mh-masthead .navbar-sidebar__close {
   color: var(--fg);
 }
 
-.site-masthead .navbar__toggle {
+.mh-masthead .navbar__toggle {
   color: var(--fg);
 }
 
-.site-masthead .navbar__toggle::after {
+.mh-masthead .navbar__toggle::after {
   margin-left: 0.55rem;
   content: 'Explore';
   font-family: var(--font-mono);
@@ -319,8 +235,11 @@ body {
   display: none;
 }
 
+/* Page headings share the masthead package's page-heading size, so every
+   SubZeroDev site opens its pages at the same scale. Blog post titles keep
+   the smaller article size set below. */
 main h1 {
-  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  font-size: var(--mh-size-page-heading);
   line-height: 1.05;
   letter-spacing: -0.03em;
   font-weight: 800;
@@ -750,7 +669,7 @@ html .journal-entry > p,
 html .journal-follow-on { max-width: none; }
 
 /* Search is the last item of the menu at every width. */
-.site-masthead [class*='navbarSearchContainer'] { order: 1; position: static; }
+.mh-masthead [class*='navbarSearchContainer'] { order: 1; position: static; }
 
 /* Blog side columns keep a fixed width and the article takes everything else. */
 @media (min-width: 997px) {
@@ -759,12 +678,12 @@ html .journal-follow-on { max-width: none; }
   html.blog-wrapper .container > .row > .col--2 { flex: 0 0 12rem; max-width: 12rem; }
 
   /* One menu row: this blog's links on the left, search at the far right. */
-  .site-masthead .navbar__inner { flex-wrap: wrap; justify-content: flex-start; gap: 0.6rem 2rem; }
-  .site-masthead .navbar__items { flex: 0 0 auto; }
-  .site-masthead .navbar__brand { display: none; }
-  .site-masthead .navbar__items--right { justify-content: flex-start; margin-left: 0; }
-  .site-masthead .navbar__items--right { flex: 1 1 0; }
-  .site-masthead .navbar__items--right > [class*='navbarSearchContainer'] { margin-left: auto; }
+  .mh-masthead .navbar__inner { flex-wrap: wrap; justify-content: flex-start; gap: 0.6rem 2rem; }
+  .mh-masthead .navbar__items { flex: 0 0 auto; }
+  .mh-masthead .navbar__brand { display: none; }
+  .mh-masthead .navbar__items--right { justify-content: flex-start; margin-left: 0; }
+  .mh-masthead .navbar__items--right { flex: 1 1 0; }
+  .mh-masthead .navbar__items--right > [class*='navbarSearchContainer'] { margin-left: auto; }
 }
 
 a:focus-visible,
@@ -828,16 +747,16 @@ html.blog-post-page .reading-controls__focus { display: inline-flex !important; 
 }
 
 @media (max-width: 996px) {
-  .site-masthead .navbar.navbar--fixed-top {
+  .mh-masthead .navbar.navbar--fixed-top {
     padding: 0;
   }
 
-  .site-masthead .navbar__inner {
+  .mh-masthead .navbar__inner {
     flex-wrap: wrap;
     gap: 0.75rem;
   }
 
-  .site-masthead .navbar__items--right {
+  .mh-masthead .navbar__items--right {
     display: flex;
     flex: 1 1 100%;
     justify-content: flex-start;
@@ -846,22 +765,22 @@ html.blog-post-page .reading-controls__focus { display: inline-flex !important; 
     gap: clamp(0.45rem, 2.2vw, 0.75rem);
   }
 
-  .site-masthead .navbar__items--right .navbar__item {
+  .mh-masthead .navbar__items--right .navbar__item {
     display: block;
     flex: 0 0 auto;
   }
 
-  .site-masthead .navbar__items--right .navbar__link {
+  .mh-masthead .navbar__items--right .navbar__link {
     font-size: clamp(0.66rem, 2.8vw, var(--step--1));
   }
 
-  .site-masthead .navbar__items--right > :has(.navbar__search) {
+  .mh-masthead .navbar__items--right > :has(.navbar__search) {
     position: static;
     margin-left: auto;
     padding: 0;
   }
 
-  .site-masthead .navbar-sidebar {
+  .mh-masthead .navbar-sidebar {
     top: 0;
   }
 
@@ -875,7 +794,7 @@ html.blog-post-page .reading-controls__focus { display: inline-flex !important; 
 }
 
 @media (max-width: 576px) {
-  .site-masthead .navbar__items--right {
+  .mh-masthead .navbar__items--right {
     gap: 0.5rem;
   }
 
@@ -897,7 +816,7 @@ html.blog-post-page .reading-controls__focus { display: inline-flex !important; 
 /* Journal discovery shares the site's existing palette and type system. */
 .journal-discovery { max-width: 76rem; padding-inline: clamp(1rem, 3vw, 2rem); }
 .journal-discovery__intro { max-width: 52rem; margin-bottom: 1.25rem; }
-.journal-discovery__intro h1 { font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.2; letter-spacing: -0.025em; max-width: 30ch; margin-bottom: 0.65rem; }
+.journal-discovery__intro h1 { font-size: var(--mh-size-page-heading); line-height: 1.2; letter-spacing: -0.025em; max-width: 30ch; margin-bottom: 0.65rem; }
 .journal-discovery__intro > p { max-width: 65ch; color: var(--fg-muted); font-size: 1rem; line-height: 1.65; margin-bottom: 0; }
 .journal-paths { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; border-block: 1px solid var(--rule); padding-block: 1rem; margin-bottom: 1.5rem; }
 .journal-paths a { display: flex; flex-direction: column; gap: 0.35rem; }

@@ -9,6 +9,14 @@ Append-only. Newest at the top. The rejected alternatives are the point — with
 
 ---
 
+### 2026-12-21 — The Journal masthead comes from the shared masthead package, delivered through the Docs-Template image
+Context: The 2026-12-19 entry deferred the local masthead translation to the shared package's first release. `subzerodev-platform-ui-masthead` 0.0.3 is published and carries the React wrapper and the SubZeroDev preset. The Journal has no `package.json`; every npm dependency arrives in the immutable `docs-template` image.
+Chosen: The package was added to `Docs-Template` (PRs #82 and #83, exact pin `0.0.3`) and this repository's `BASE_IMAGE` digest in `docs/Dockerfile` and `docs.ps1` is bumped to the image published from that merge. `docs/src/theme/Navbar/index.tsx` now renders the package's `Masthead` with the preset ecosystem row (Journal marked current), the reading controls in the `aside` slot and the Docusaurus navbar in the `nav` slot, so its mobile drawer and search are unchanged. The local identity CSS is removed; navbar rules are scoped to `.mh-masthead`. Page `h1` sizes read the package's `--mh-size-page-heading`; blog post titles keep their article size. This supersedes the 2026-08-11 clause "no new shared package or runtime dependency". `build/Test-DocumentationArtifact.ps1` now asserts the package's classes and that the masthead marks Journal current.
+Rejected: **A `docs/package.json` in this repository** — crosses the immutable-template boundary and needs Dockerfile and CI install changes for one dependency. **Keeping the local translation** — leaves three diverging mastheads, the premise of the portfolio split. Known and retained: the footer keeps its own GitHub link, because the preset's three-site row drops it by Ben's earlier ruling and the footer was not part of this change; the footer list is still a second source.
+Reversibility: cheap (revert the Navbar, CSS and digest; the Docs-Template dependency can stay).
+
+---
+
 ### 2026-12-19 — Journal's Projects page becomes "Narratives"; Portfolio owns the single Projects destination
 Context: The CV and portfolio move to a standalone `portfolio.subzerodev.com`, whose Projects page is the one Projects destination across the three SubZeroDev sites. The Journal's `/projects/` page (Game Engine hub, the Neo brief) holds project *narratives* — journal entries behind things being built — and would otherwise collide with that label.
 Chosen: The navbar item and page title read "Narratives". The route stays `/projects/` and `/projects/<id>/` for collections of kind `project`, so every existing URL keeps working and no redirect is introduced. The brand stays "SubZeroDev Journal". The ecosystem row already links Portfolio to `https://portfolio.subzerodev.com/`; it is not changed here. The masthead itself is to come from the shared masthead package; this entry does not depend on it, and the local translation is replaced when the package's first release is adopted.

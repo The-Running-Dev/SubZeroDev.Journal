@@ -189,18 +189,16 @@ foreach ($route in $requiredRoutes) {
 # identity and the two navigation groups on representative blog, hub and docs
 # pages so a Docusaurus theme upgrade cannot silently restore the default bar.
 $mastheadRequiredText = @(
-    'class="site-masthead"',
-    'class="site-masthead__frame"',
-    'class="site-masthead__stack"',
-    'class="site-masthead__rule"',
+    'class="mh-masthead"',
+    'class="mh-rule"',
+    'aria-label="SubZeroDev sites"',
     '>SubZeroDev Journal</a>',
     'Professional uncertainty since 2026.',
     'Well… Why not?',
     'https://subzerodev.com/',
     '>SubZeroDev.com<',
-    'https://github.com/The-Running-Dev?tab=repositories',
+    'https://blog.subzerodev.com/',
     'https://portfolio.subzerodev.com/',
-    '>GitHub<',
     '>Portfolio<',
     '>Home</a>',
     '>Journal</a>',
@@ -232,6 +230,9 @@ $footerLinkText = @(
 # at this site under its old Journal or Blog labels.
 $homeLinkPattern = '<a\b[^>]*\bhref="/"[^>]*>Home(?=<)'
 $selfLinkPattern = '<a\b[^>]*\bhref="https://blog\.subzerodev\.com/"[^>]*>(Journal|Blog)(?=<)'
+# The masthead's ecosystem row is the shared package's SubZeroDev preset, which
+# lists this site as Journal and marks it current; only the footer must avoid it.
+$mastheadSelfLinkPattern = '<a\b(?=[^>]*\bhref="https://blog\.subzerodev\.com/")(?=[^>]*\baria-current="page")[^>]*>Journal(?=<)'
 
 foreach ($route in $representativeRoutes) {
     $content = Get-ArtifactContent -RelativePath $route
@@ -239,13 +240,16 @@ foreach ($route in $representativeRoutes) {
     if ($content -cnotmatch '<title\b[^>]*>[^<]*SubZeroDev Journal</title>') {
         throw "Expected documentation artifact '$route' to use the SubZeroDev Journal page title."
     }
-    if ($content -notmatch '(?s)<header\b[^>]*\bsite-masthead\b[^>]*>(.*?)</header>') {
+    if ($content -notmatch '(?s)<header\b[^>]*\bmh-masthead\b[^>]*>(.*?)</header>') {
         throw "Expected documentation artifact '$route' to contain the site masthead."
     }
     $masthead = $Matches[0]
     Assert-Content -Content $masthead -ExpectedText $mastheadRequiredText -Label "documentation artifact '$route' masthead"
-    if ($masthead -cnotmatch $homeLinkPattern -or $masthead -cmatch $selfLinkPattern) {
+    if ($masthead -cnotmatch $homeLinkPattern) {
         throw "Expected documentation artifact '$route' masthead to link to the front page as Home."
+    }
+    if ($masthead -cnotmatch $mastheadSelfLinkPattern) {
+        throw "Expected documentation artifact '$route' masthead to mark Journal as the current site."
     }
 
     # Blog list pages also render a per-article <footer> (post tags), which a
