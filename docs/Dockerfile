@@ -1,4 +1,4 @@
-ARG BASE_IMAGE=ghcr.io/the-running-dev/docs-template@sha256:f2e9df531a4347c1312805ac907f37d41671975945b03de9f7b74b467a06d925
+ARG BASE_IMAGE=ghcr.io/the-running-dev/docs-template@sha256:652a89349c839baa1c492c352ba4619bacf0c08c084047c6ae432379e0e5ce3e
 FROM ${BASE_IMAGE}
 
 WORKDIR /template

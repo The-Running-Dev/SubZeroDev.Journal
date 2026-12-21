@@ -9,8 +9,8 @@ import type * as Preset from '@docusaurus/preset-classic';
  * Site identity and route contract for the custom-domain deployment.
  */
 
-// The sibling sites, shown at the top right of the masthead and mirrored in the
-// footer -- one source list so an edit to a URL or label reaches both.
+// The sibling sites in the footer. The masthead's ecosystem row now comes from
+// subzerodev-platform-ui-masthead's SubZeroDev preset, not from this list.
 const ecosystemLinks: Array<{ href: string; label: string }> = [
   { href: 'https://subzerodev.com/', label: 'SubZeroDev.com' },
   { href: 'https://github.com/The-Running-Dev?tab=repositories', label: 'GitHub' },
@@ -21,7 +21,6 @@ const config: Config = {
   title: 'SubZeroDev Journal',
   tagline: 'Life, software, and the things that happen in between.',
   url: 'https://blog.subzerodev.com',
-  customFields: { ecosystemLinks },
   baseUrl: '/',
   onBrokenLinks: 'throw',
   markdown: {
