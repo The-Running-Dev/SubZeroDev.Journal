@@ -95,6 +95,12 @@ export default function AiAssistedEngineering(): React.JSX.Element {
           description: 'How a question about an old computer game turned into a game engine, and how developing with AI forced me to build an entirely new engineering methodology.',
           href: '/i-didnt-plan-any-of-this/'
         },
+        {
+          label: 'Journal',
+          title: 'The Agentic Team Is the System',
+          description: 'An extension of Patrick Farrell’s process-first approach to agentic teams, applied to software engineering, reusable capabilities, contracts, persistent context and verification.',
+          href: '/the-agentic-team-is-the-system/'
+        },
       ]}
     />
   );
