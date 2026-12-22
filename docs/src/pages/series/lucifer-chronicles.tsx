@@ -10,6 +10,12 @@ export default function LuciferChronicles(): React.JSX.Element {
       entries={[
         {
           label: 'Journal',
+          title: 'The Llama Has Been Cleared of All Charges',
+          description: 'A suspicious Telegram message acquires a retired spy, diplomatic livestock, Bulgarian cheese smugglers, and missing imaginary CIA funds.',
+          href: '/the-llama-has-been-cleared-of-all-charges/'
+        },
+        {
+          label: 'Journal',
           title: 'I Asked What Was in the Shed. Apparently, I’m the Mayor.',
           description: 'A project inventory turns into a census, and Lucifer and Discount Store Marcus convene an architecture review.',
           href: '/i-asked-what-was-in-the-shed/'
