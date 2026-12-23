@@ -140,9 +140,11 @@ head commit:
   ```
 
 `main` requires an up-to-date branch. `.github/workflows/auto-update-branches.yml`
-merges `main` into a waiting PR that has fallen behind, so the head SHA can change
-without a push of yours. Follow the new head; auto-merge stays enabled. If that
-workflow reports an error, update or resolve the branch on the PR page.
+merges `main` into a waiting PR that has fallen behind and resolves conflicts, so
+the head SHA can change without a push of yours. Follow the new head; auto-merge
+stays enabled. A merge commit with resolved conflicts names the files, and the
+workflow's log shows the resolution: check it. If that workflow reports an error
+for the PR, resolve that conflict on the branch yourself.
 
 GitHub keeps the PR open until every protected-branch requirement passes. Do
 not merge directly or bypass protection — **there is no direct-merge tool in

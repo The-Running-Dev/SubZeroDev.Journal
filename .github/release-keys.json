@@ -1,0 +1,13 @@
+{
+  "SchemaVersion": 1,
+  "Repository": "The-Running-Dev/SubZeroDev.Journal",
+  "Apps": [
+    {
+      "AppSlug": "subzerodev-branch-updater",
+      "Repositories": [ "The-Running-Dev/SubZeroDev.Journal" ],
+      "ClientIdVariable": "BRANCH_UPDATER_APP_CLIENT_ID",
+      "PrivateKeySecret": "BRANCH_UPDATER_APP_PRIVATE_KEY",
+      "Environment": "branch-updater"
+    }
+  ]
+}
