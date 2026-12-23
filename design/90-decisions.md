@@ -276,3 +276,9 @@ Context: `/kit-sync` found that `.github/ISSUE_TEMPLATE/bug.md` still carried th
 Chosen: Adopt the kit wording: the symptom names what the reporter was doing, expected, and observed in one recognizable narrative, while the following line records only the branch, version, or environment.
 Rejected: **Retain the shorter `Expected <what>, got <what>` prompt** — more compact and familiar, but it encourages a diagnosis-shaped summary and leaves this installed template deliberately divergent from the shared source without a repository-specific need.
 Reversibility: cheap
+
+### 2026-12-23 — Update branches that are waiting on auto-merge
+Context: `main` requires an up-to-date branch and auto-merge does not update branches, so a post PR stayed open with passing checks after other posts merged.
+Chosen: Keep the requirement and add a workflow that merges `main` into every open, non-draft, same-repository PR that has auto-merge enabled and is behind. It uses a fine-grained token limited to this repository, stored as `AUTO_UPDATE_TOKEN`.
+Rejected: Turning the requirement off would let two PRs that each pass alone merge into a broken `main`. A merge queue needs an organization-owned repository. `GITHUB_TOKEN` updates start no check runs. The existing infrastructure dispatch app exists for deployment and would need wider installation and permissions.
+Reversibility: cheap

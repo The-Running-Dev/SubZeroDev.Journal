@@ -1,0 +1,50 @@
+name: Auto-update branches
+
+# main requires a branch to be up to date before it merges, and auto-merge does
+# not update branches, so every merge strands the other waiting pull requests.
+#
+# Needs the AUTO_UPDATE_TOKEN secret: a fine-grained personal access token for
+# this repository only, with Contents and Pull requests set to read and write.
+# GITHUB_TOKEN cannot stand in, because a branch update made with it starts no
+# workflow runs and the required checks would never report.
+
+"on":
+    push:
+        branches: [main]
+    # For a pull request that is already behind when auto-merge is enabled.
+    # pull_request_target runs main's copy of this file and script, and nothing
+    # from the pull request is checked out.
+    pull_request_target:
+        types: [auto_merge_enabled]
+        branches: [main]
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+# Each run handles every waiting pull request, so runs queue rather than cancel.
+concurrency:
+    group: ${{ github.workflow }}
+    cancel-in-progress: false
+
+jobs:
+    update:
+        name: Update waiting branches
+        runs-on: ubuntu-latest
+        steps:
+            - name: Check out repository
+              uses: actions/checkout@v7
+              with:
+                  ref: main
+                  persist-credentials: false
+
+            - name: Update branches waiting on auto-merge
+              shell: pwsh
+              env:
+                  GH_TOKEN: ${{ secrets.AUTO_UPDATE_TOKEN }}
+                  REPOSITORY: ${{ github.repository }}
+              run: |
+                  if ([string]::IsNullOrWhiteSpace($env:GH_TOKEN)) {
+                      throw 'The AUTO_UPDATE_TOKEN secret is not set. See the header of this workflow.'
+                  }
+                  ./build/Update-AutoMergeBranch.ps1 -Repository $env:REPOSITORY
