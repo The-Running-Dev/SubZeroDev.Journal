@@ -302,8 +302,8 @@ function Get-JournalEntryHrefs {
     }
 }
 
-$home = Get-ArtifactContent -RelativePath 'index.html'
-$latestSection = [regex]::Match($home, '(?s)<section\b(?=[^>]*\baria-labelledby="latest-title")[^>]*>.*?</section>')
+$homeHtml = Get-ArtifactContent -RelativePath 'index.html'
+$latestSection = [regex]::Match($homeHtml, '(?s)<section\b(?=[^>]*\baria-labelledby="latest-title")[^>]*>.*?</section>')
 if (-not $latestSection.Success) {
     throw 'The home page is missing its Latest posts section.'
 }
