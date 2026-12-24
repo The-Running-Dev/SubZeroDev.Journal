@@ -1,5 +1,9 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const captureDir = path.join(process.env.RUNNER_TEMP || '/tmp','masthead-screenshots');
+fs.mkdirSync(captureDir,{recursive:true});
 const sites = {
   apex: 'https://subzerodev.com/',
   journal: 'https://blog.subzerodev.com/',
@@ -93,9 +97,37 @@ async function drawer(page,site,label) {
   const close=page.locator('.navbar-sidebar__close').first();
   await close.click();
 }
+async function waitForPublishedStyles(browser) {
+  const end = Date.now()+8*60*1000;
+  let attempt=0;
+  while(Date.now()<end) {
+    const context=await browser.newContext({viewport:{width:1363,height:900}});
+    try {
+      const expected=await context.newPage();
+      await expected.goto(sites.apex,{waitUntil:'domcontentloaded',timeout:45000});
+      await expected.locator('.mh-masthead .reading-controls button[data-size]').waitFor({state:'visible',timeout:10000});
+      await setTheme(expected,'dark'); await setSize(expected,'standard'); await expected.mouse.move(1,1); await expected.waitForTimeout(300);
+      const apex=await expected.evaluate(probe);
+      for(const site of ['journal','portfolio']){
+        const page=await context.newPage();
+        await page.goto(sites[site],{waitUntil:'domcontentloaded',timeout:45000});
+        await page.locator('.mh-masthead .reading-controls button[data-size]').waitFor({state:'visible',timeout:10000});
+        if(site==='journal') await page.waitForFunction(()=>!!document.documentElement.dataset.journalTextSize);
+        if(site==='portfolio') await page.waitForFunction(()=>!!document.documentElement.dataset.textSize);
+        await setTheme(page,'dark'); await setSize(page,'standard'); await page.mouse.move(1,1); await page.waitForTimeout(300);
+        parity(apex,await page.evaluate(probe),site+' published');
+      }
+      console.log('Both deployed homepages now match apex at standard size'); return;
+    } catch (e) { console.log('Waiting for published styles: attempt '+(++attempt)+' '+e.message); }
+    finally {await context.close();}
+    await new Promise(resolve=>setTimeout(resolve,20000));
+  }
+  throw Error('Published styles did not converge within 8 minutes');
+}
 (async()=>{
   const browser=await chromium.launch();
   try{
+    await waitForPublishedStyles(browser);
     for(const width of widths) {
       const contexts={},pages={};
       try {
@@ -111,23 +143,18 @@ async function drawer(page,site,label) {
           const label=width+'px '+theme+' '+size;
           for(const page of Object.values(pages)) { await setTheme(page,theme); await setSize(page,size); await page.mouse.move(1,1); await page.waitForTimeout(250); }
           const apex=await pages.apex.evaluate(probe);
+          if(size==='standard') await pages.apex.locator('.mh-masthead').screenshot({path:path.join(captureDir,'apex-'+width+'-'+theme+'.png'),animations:'disabled'});
           for(const site of ['journal','portfolio']) {
             const page=pages[site], raw=await page.evaluate(probe);
-            try {parity(apex,raw,site+' '+label+' LIVE');}
-            catch(err) {rawFailures++; console.log('LIVE DIFFERENCE '+site+' '+label+' '+err.message);}
-            const style=await page.addStyleTag({content:overrides[site]});
-            await page.waitForTimeout(250); // Allow Portfolio's inherited colour transitions to settle.
-            const candidate=await page.evaluate(probe);
-            parity(apex,candidate,site+' '+label+' CANDIDATE');
-            unchanged(raw,candidate,site+' '+label);
-            console.log('PASS '+site+' '+label+' rule='+candidate.rule.border+' buttons='+candidate.size.width.toFixed(2)+'x'+candidate.size.height.toFixed(2)+', '+candidate.themeButton.width.toFixed(2)+'x'+candidate.themeButton.height.toFixed(2)+' overflow='+candidate.overflow);
+            parity(apex,raw,site+' '+label+' LIVE');
+            assert.ok(raw.overflow<=1,site+' '+label+' horizontal overflow');
+            console.log('PASS '+site+' '+label+' live rule='+raw.rule.border+' buttons='+raw.size.width.toFixed(2)+'x'+raw.size.height.toFixed(2)+', '+raw.themeButton.width.toFixed(2)+'x'+raw.themeButton.height.toFixed(2)+' overflow='+raw.overflow);
             if(width===390 && theme==='dark' && size==='standard') await drawer(page,site,label);
-            await style.evaluate(e=>e.remove());
-            await page.waitForTimeout(250);
+            if(size==='standard') await page.locator('.mh-masthead').screenshot({path:path.join(captureDir,site+'-'+width+'-'+theme+'.png'),animations:'disabled'});
           }
         }
       } finally {await Promise.all(Object.values(contexts).map(c=>c.close()));}
     }
-    console.log('RAW_LIVE_DIFFERENCES='+rawFailures+'; all candidate cases passed');
+    console.log('ALL 36 LIVE COMPARISONS PASSED');
   } finally {await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
