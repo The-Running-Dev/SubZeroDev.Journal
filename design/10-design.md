@@ -333,7 +333,7 @@ registry do not.
 
 | Route | Owner | Rendering | Change |
 |---|---|---|---|
-| `/` | Blog plugin, with `blogListComponent` | Static Journal home: editorial summary first, then a **Latest** section with exactly the page-1 posts and an "Older entries" link to `/page/2` | Content changes; route unchanged |
+| `/` | Blog plugin, with `blogListComponent` | Static Journal home: **Latest posts** first, exactly the first ten publicly listed entries from the complete Journal index (publication date descending, slug ascending for ties), with an **All entries** link to `/journal/`; curated discovery follows | Content changes; route unchanged |
 | `/page/N` (N ≥ 2) | Blog plugin | Stock theme list | Unchanged |
 | `/archive/` | Blog plugin | Stock | Unchanged |
 | `/<slug>` | Blog plugin | Stock post page, plus the footer extension | One footer addition |
@@ -347,10 +347,11 @@ registry do not.
 | `/random/` | Site plugin | Client-side redirect with a static fallback | New |
 | `/blog/*` compatibility stubs | Existing pages | Unchanged | Unchanged |
 
-**Chronological completeness.** Following the Latest section on `/`, then `/page/2`, `/page/3`
-and onward, visits every listed post exactly once. That is the same partition the blog plugin
-computes, because the Latest section renders the plugin's own page-1 items rather than a separate
-query. `/archive/` remains the single-page complete chronology.
+**Chronological completeness (December 24 revision).** The home page's Latest posts section
+is the first ten entries of the complete `/journal/` index, with no stream filtering or topic
+deduplication. The **All entries** link provides the full chronology, including older posts; the
+existing blog plugin pagination and archive remain available at their unchanged routes. The
+production artifact gate compares the rendered home links against the first ten Journal links.
 
 **Reserved routes.** The core's reserved set is:
 - `journal`, `chronicles` and `random`,
@@ -452,7 +453,7 @@ Fixed counts are never asserted. Tests assert correspondence between independent
 | Multiple memberships create no duplicate pages | Artifact | Each post permalink has exactly one HTML page and one sitemap entry. Every collection link targets a canonical permalink. No generated route sits below a collection route. |
 | Broken registry references fail | Core, blog-mcp | Every validation rule has a failing case. Both implementations run the shared conformance fixture. |
 | Generated routes do not collide | Core, build, blog-mcp | Reserved-route collision cases; `onDuplicateRoutes: 'throw'`; the `ReservedSlug` post rule. |
-| Existing URLs, tags, feeds, archive and pagination still work | Artifact | The existing route, feed and tag checks stay. New checks: every `/page/N` that the post count implies exists; the Latest section on `/` plus every `/page/N` equals the `/archive/` set with no duplicates; `/journal/`, `/chronicles/` and each collection route exist. |
+| Existing URLs, tags, feeds, archive and pagination still work | Artifact | The existing route, feed and tag checks stay. The Latest posts section on `/` equals the first ten entries of `/journal/`, in order, and links to the full index. `/journal/`, `/chronicles/` and each collection route remain available. |
 | Scheduled publishing continues without intervention | blog-mcp, review | The scheduler tests stay unchanged and green. The publish simulation adds a post with no registry change and preflight passes. The scheduler's code is not in any of these PRs' diffs. |
 | blog-mcp hub-tool compatibility | blog-mcp | `legacy-tool-parity.json` and the `git-service-consumer` declarations are updated for the two logged widenings: the `hub` enum becomes the registry's collection ids, and `href` accepts `/<slug>/`, `/series/<id>/` and `/projects/<id>/`. Every input valid today stays valid. The handler then checks `href` against real post permalinks and registry collection routes. A collection route adds to `related`, and anything else is refused with a precondition error. Golden-file tests for registry writes cover comments preserved, position honoured, a duplicate refused, and a collection `href`. |
 | `/about/` reading list preserved | Artifact, core | The rendered `/about/` list has the same six links, in the same order, with the same labels and effective titles and descriptions as the baseline. |

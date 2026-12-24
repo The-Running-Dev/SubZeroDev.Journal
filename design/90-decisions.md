@@ -276,3 +276,9 @@ Context: `/kit-sync` found that `.github/ISSUE_TEMPLATE/bug.md` still carried th
 Chosen: Adopt the kit wording: the symptom names what the reporter was doing, expected, and observed in one recognizable narrative, while the following line records only the branch, version, or environment.
 Rejected: **Retain the shorter `Expected <what>, got <what>` prompt** — more compact and familiar, but it encourages a diagnosis-shaped summary and leaves this installed template deliberately divergent from the shared source without a repository-specific need.
 Reversibility: cheap
+
+### 2026-12-24 — Restore chronological recent posts to the Journal home
+Context: Newly published entries were hard to find on the home page because it showed four stories and four software entries, deduplicating the latter by topic. The user explicitly requested the latest entries chronologically regardless of category.
+Chosen: The home page uses the first ten entries of the existing complete public Journal index, newest publication date first with its existing deterministic slug tie-break. It links to the full Journal for older entries. Keep the chronicle, starting-point, topic and State of Dev discovery links after the chronology; preserve the existing public routes, feeds, archive and filters. Check the rendered latest-post sequence against the full index in the production artifact gate. This supersedes the earlier home-page layout and pagination-partition choice, without changing narrative reading order.
+Rejected: **Separate category quotas or topic deduplication** — can omit a more recent entry. **Unbounded home feed** — duplicates the complete Journal and makes its discovery sections harder to reach.
+Reversibility: cheap

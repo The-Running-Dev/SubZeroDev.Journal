@@ -284,8 +284,43 @@ Assert-ArtifactContent -RelativePath 'index.html' -ExpectedText @(
 )
 
 # Discovery must render useful content without JavaScript as well.
-Assert-ArtifactContent -RelativePath 'index.html' -ExpectedText @('Life, software, and everything in between.', 'Latest', 'Follow a Chronicle', 'New here?')
+Assert-ArtifactContent -RelativePath 'index.html' -ExpectedText @('Life, software, and everything in between.', 'Latest posts', 'Follow a Chronicle', 'New here?')
 Assert-ArtifactContent -RelativePath 'journal/index.html' -ExpectedText @('Find an entry', 'Archive by year', 'entries')
+
+# The home page must be the chronological prefix of the complete public
+# Journal. Compare the rendered entry links, not topic labels or fixtures
+# tied to particular posts, so a busy topic cannot suppress a new entry.
+function Get-JournalEntryHrefs {
+    param ([Parameter(Mandatory)][string] $Html)
+
+    foreach ($entry in [regex]::Matches($Html, '(?s)<article\b(?=[^>]*\bclass="journal-entry")[^>]*>.*?</article>')) {
+        $link = [regex]::Match($entry.Value, '<h3\b[^>]*>\s*<a\b[^>]*\bhref="([^"]+)"')
+        if (-not $link.Success) {
+            throw 'A Journal entry is missing its title link.'
+        }
+        $link.Groups[1].Value
+    }
+}
+
+$homeHtml = Get-ArtifactContent -RelativePath 'index.html'
+$latestSection = [regex]::Match($homeHtml, '(?s)<section\b(?=[^>]*\baria-labelledby="latest-title")[^>]*>.*?</section>')
+if (-not $latestSection.Success) {
+    throw 'The home page is missing its Latest posts section.'
+}
+if ($latestSection.Value -cnotmatch '<a\b[^>]*\bhref="/journal/"[^>]*>All entries</a>') {
+    throw 'The home page Latest posts section must link to the complete Journal.'
+}
+$journalLinks = @(Get-JournalEntryHrefs -Html (Get-ArtifactContent -RelativePath 'journal/index.html'))
+$expectedLatest = @($journalLinks | Select-Object -First 10)
+$actualLatest = @(Get-JournalEntryHrefs -Html $latestSection.Value)
+if ($expectedLatest.Count -eq 0 -or $actualLatest.Count -ne $expectedLatest.Count) {
+    throw "Expected $($expectedLatest.Count) chronological posts on the home page; found $($actualLatest.Count)."
+}
+for ($index = 0; $index -lt $expectedLatest.Count; $index++) {
+    if ($actualLatest[$index] -cne $expectedLatest[$index]) {
+        throw "Home entry $($index + 1) must be '$($expectedLatest[$index])', not '$($actualLatest[$index])'."
+    }
+}
 Assert-ArtifactContent -RelativePath 'chronicles/index.html' -ExpectedText @('Discount Store Marcus Aurelius', 'Vehicle History', 'Lucifer Chronicles')
 Assert-ArtifactContent -RelativePath 'projects/index.html' -ExpectedText @('Game Engine', 'Neo')
 Assert-ArtifactContent -RelativePath 'tags/index.html' -ExpectedText @('Software &amp; Systems', 'People &amp; Relationships', 'Thinking &amp; Identity', 'Everyday Life', 'Places &amp; Society')
