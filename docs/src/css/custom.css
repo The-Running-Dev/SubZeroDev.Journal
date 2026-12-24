@@ -144,7 +144,7 @@ body {
 .mh-masthead .navbar__link:focus-visible svg,
 .mh-masthead .navbar__link--active { font-weight: 700; }
 
-.mh-masthead .navbar__link--active {
+.mh-masthead .navbar__link.navbar__link--active {
   text-decoration: none;
 }
 
