@@ -7,7 +7,8 @@
       "Repositories": [ "The-Running-Dev/SubZeroDev.Journal" ],
       "ClientIdVariable": "BRANCH_UPDATER_APP_CLIENT_ID",
       "PrivateKeySecret": "BRANCH_UPDATER_APP_PRIVATE_KEY",
-      "Environment": "branch-updater"
+      "Environment": "branch-updater",
+      "Permissions": { "contents": "write", "pull_requests": "read" }
     }
   ]
 }
