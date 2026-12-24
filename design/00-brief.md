@@ -94,8 +94,8 @@ pull-request queue and `tools/blog-mcp` scheduler.
 ## Definition of done
 
 - The home page at `/` presents the five latest publicly listed posts, newest first, regardless
-  of category or topic, followed by the Stories and life and Software and projects columns
-  and the remaining editorial discovery. Its Latest posts section links to
+  of category or topic, followed by the Stories and Life and Software and Projects columns
+  and the remaining editorial discovery. Its Latest Posts section links to
   `/journal/`, which reaches every published entry without filtering by default; existing
   `/page/N` and `/archive/` routes remain available.
 - Every published entry is reachable through the Journal.

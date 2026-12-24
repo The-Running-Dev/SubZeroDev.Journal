@@ -13,5 +13,6 @@ jobs:
     uses: The-Running-Dev/GitHub-ActionTemplates/.github/workflows/docs.yml@v2
     with:
       output: artifacts/docs
+      upload-builds: true # Temporary opt-in for the draft's local preview.
       pre-build: ./build/Test-Documentation.ps1
       post-build: ./build/Test-DocumentationArtifact.ps1

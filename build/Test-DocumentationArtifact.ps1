@@ -284,7 +284,7 @@ Assert-ArtifactContent -RelativePath 'index.html' -ExpectedText @(
 )
 
 # Discovery must render useful content without JavaScript as well.
-Assert-ArtifactContent -RelativePath 'index.html' -ExpectedText @('Life, software, and everything in between.', 'Latest posts', 'Stories and life', 'Software and projects', 'Follow a Chronicle', 'New here?')
+Assert-ArtifactContent -RelativePath 'index.html' -ExpectedText @('Life, software, and everything in between.', 'Latest Posts', 'Stories and Life', 'Software and Projects', 'Follow a Chronicle', 'New Here?', 'Browse by Topic')
 Assert-ArtifactContent -RelativePath 'journal/index.html' -ExpectedText @('Find an entry', 'Archive by year', 'entries')
 
 # The home page must be the chronological prefix of the complete public
@@ -305,10 +305,10 @@ function Get-JournalEntryHrefs {
 $homeHtml = Get-ArtifactContent -RelativePath 'index.html'
 $latestSection = [regex]::Match($homeHtml, '(?s)<section\b(?=[^>]*\baria-labelledby="latest-title")[^>]*>.*?</section>')
 if (-not $latestSection.Success) {
-    throw 'The home page is missing its Latest posts section.'
+    throw 'The home page is missing its Latest Posts section.'
 }
 if ($latestSection.Value -cnotmatch '<a\b[^>]*\bhref="/journal/"[^>]*>All entries</a>') {
-    throw 'The home page Latest posts section must link to the complete Journal.'
+    throw 'The home page Latest Posts section must link to the complete Journal.'
 }
 $journalLinks = @(Get-JournalEntryHrefs -Html (Get-ArtifactContent -RelativePath 'journal/index.html'))
 $expectedLatest = @($journalLinks | Select-Object -First 5)

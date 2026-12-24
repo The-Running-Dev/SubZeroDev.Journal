@@ -91,12 +91,12 @@ export function Home(): React.JSX.Element {
   return (
     <Page title="Life, software, and everything in between." description="Stories, observations, and experiments. Some involve code. Others involve dogs, motorcycles, family, or Lucifer asking perfectly reasonable questions.">
       <section className="journal-latest" aria-labelledby="latest-title">
-        <div className="journal-section-heading"><h2 id="latest-title">Latest posts</h2><Link to="/journal/">All entries</Link></div>
+        <div className="journal-section-heading"><h2 id="latest-title">Latest Posts</h2><Link to="/journal/">All entries</Link></div>
         <EntryList entries={latest} dates />
       </section>
       <div className="journal-streams">
-        <Stream id="stories-title" title="Stories and life" entries={stories} all={{ to: '/journal/?stream=stories', label: 'All stories' }} />
-        <Stream id="software-title" title="Software and projects" entries={software} all={{ to: '/journal/?stream=software', label: 'All software' }}>
+        <Stream id="stories-title" title="Stories and Life" entries={stories} all={{ to: '/journal/?stream=stories', label: 'All stories' }} />
+        <Stream id="software-title" title="Software and Projects" entries={software} all={{ to: '/journal/?stream=software', label: 'All software' }}>
           {latestStateOfDev && <p className="journal-state-of-dev">This week: <Link to={latestStateOfDev.href}>{latestStateOfDev.title}</Link></p>}
         </Stream>
       </div>
@@ -109,7 +109,7 @@ export function Home(): React.JSX.Element {
         </div>
       </section>
       <section className="journal-band" aria-labelledby="new-title">
-        <div className="journal-section-heading"><h2 id="new-title">New here?</h2><Link to="/about/">More about me</Link></div>
+        <div className="journal-section-heading"><h2 id="new-title">New Here?</h2><Link to="/about/">More about me</Link></div>
         <div className="journal-chronicle-row">
           {startingPoints.map((entry) => (
             <article key={entry.href}><h3><Link to={entry.href}>{entry.title}</Link></h3><p>{entry.description}</p></article>
@@ -117,7 +117,7 @@ export function Home(): React.JSX.Element {
         </div>
       </section>
       <section className="journal-band" aria-labelledby="topics-title">
-        <div className="journal-section-heading"><h2 id="topics-title">Browse by topic</h2><Link to="/tags/">All topics</Link></div>
+        <div className="journal-section-heading"><h2 id="topics-title">Browse by Topic</h2><Link to="/tags/">All topics</Link></div>
         <p className="journal-topic-links">{topicGroups.map((group) => <Link key={group.title} to="/tags/">{group.title}</Link>)}</p>
       </section>
     </Page>
