@@ -64,18 +64,43 @@ export function EntryList({ entries, dates = false }: { entries: Entry[]; dates?
   );
 }
 
+function Stream({ id, title, entries, all, children }: { id: string; title: string; entries: Entry[]; all: { to: string; label: string }; children?: React.ReactNode }): React.JSX.Element {
+  return (
+    <section aria-labelledby={id}>
+      <div className="journal-section-heading"><h2 id={id}>{title}</h2><Link to={all.to}>{all.label}</Link></div>
+      <EntryList entries={entries} dates />
+      {children}
+    </section>
+  );
+}
+
 export function Home(): React.JSX.Element {
   const { posts, startingPoints, featuredCollections, topicGroups, latestStateOfDev } = useJournal();
-  // Discovery already orders all public posts by publication date, then slug.
-  // Keep the same chronological prefix as the complete Journal index.
-  const latest = posts.slice(0, 10);
+  const [latest, ...rest] = posts;
+  const stories = rest.filter((post) => post.stream === 'stories').slice(0, 4);
+  // One entry per series or topic, so a busy series cannot fill the whole column.
+  const seen = new Set<string>();
+  const software = rest.filter((post) => {
+    if (post.stream !== 'software' || seen.has(post.label)) return false;
+    seen.add(post.label);
+    return true;
+  }).slice(0, 4);
   return (
     <Page title="Life, software, and everything in between." description="Stories, observations, and experiments. Some involve code. Others involve dogs, motorcycles, family, or Lucifer asking perfectly reasonable questions.">
       <section className="journal-latest" aria-labelledby="latest-title">
-        <div className="journal-section-heading"><h2 id="latest-title">Latest posts</h2><Link to="/journal/">All entries</Link></div>
-        <EntryList entries={latest} dates />
-        {latestStateOfDev && <p className="journal-state-of-dev">Latest State of Dev: <Link to={latestStateOfDev.href}>{latestStateOfDev.title}</Link></p>}
+        <h2 id="latest-title">Latest</h2>
+        <article className="journal-entry">
+          <time dateTime={latest.date}>{formatDate(latest.date)}{latest.label && <> · {latest.label}</>}</time>
+          <h3><Link to={latest.href}>{latest.title}</Link></h3>
+          <p>{latest.description}</p>
+        </article>
       </section>
+      <div className="journal-streams">
+        <Stream id="stories-title" title="Stories and life" entries={stories} all={{ to: '/journal/?stream=stories', label: 'All stories' }} />
+        <Stream id="software-title" title="Software and projects" entries={software} all={{ to: '/journal/?stream=software', label: 'All software' }}>
+          {latestStateOfDev && <p className="journal-state-of-dev">This week: <Link to={latestStateOfDev.href}>{latestStateOfDev.title}</Link></p>}
+        </Stream>
+      </div>
       <section className="journal-band" aria-labelledby="chronicles-title">
         <div className="journal-section-heading"><h2 id="chronicles-title">Follow a Chronicle</h2><Link to="/chronicles/">All Chronicles</Link></div>
         <div className="journal-chronicle-row">
