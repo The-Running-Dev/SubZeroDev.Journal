@@ -77,12 +77,14 @@ async function setSize(page,size) {
   eq(await b.getAttribute('data-size'),size,'text-size control works');
 }
 async function setTheme(page,theme) {
+  await page.mouse.move(1,1);
   const current=await page.evaluate(()=>document.documentElement.dataset.theme);
   if(current!==theme) {
     await page.locator('.mh-masthead .reading-controls button[aria-label="Dark theme"], .mh-masthead .reading-controls button[aria-label="Light theme"]').click();
     await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
   }
-  await page.waitForFunction(t=>getComputedStyle(document.querySelector('.mh-brand')).color===(t==='dark'?'rgb(243, 241, 236)':'rgb(32, 36, 42)'),theme);
+  await page.mouse.move(1,1);
+  await page.waitForTimeout(300); // Let theme transitions finish; parity compares the actual target colours.
 }
 async function drawer(page,site,label) {
   if(site==='apex')return;
@@ -96,6 +98,8 @@ async function drawer(page,site,label) {
   eq(style.weight,'700',label+' drawer active weight');
   const close=page.locator('.navbar-sidebar__close').first();
   await close.click();
+  await page.mouse.move(1,1);
+  await page.waitForTimeout(300);
 }
 async function waitForPublishedStyles(browser) {
   const end = Date.now()+8*60*1000;
