@@ -79,7 +79,7 @@ body {
    Docusaurus HR has a background and a height; with border-box sizing the
    shared package's border occupies that height and hides the background. */
 .mh-masthead .mh-rule {
-  background: transparent;
+  background-color: transparent;
   height: 0;
   border-top-color: color-mix(in srgb, var(--mh-color-text) 75%, var(--mh-color-background));
 }
