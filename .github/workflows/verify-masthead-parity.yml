@@ -1,0 +1,20 @@
+name: Masthead parity verification
+on:
+  push:
+    branches: [verify/masthead-parity-20261224]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install pinned browser test runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/masthead" --no-save --ignore-scripts playwright@1.62.1
+          "$RUNNER_TEMP/masthead/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Check desktop and mobile mastheads
+        run: NODE_PATH="$RUNNER_TEMP/masthead/node_modules" node .github/scripts/verify-masthead-parity.cjs
