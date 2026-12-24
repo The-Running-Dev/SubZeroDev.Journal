@@ -72,9 +72,17 @@ body {
 
 /*
  * The masthead's identity, ecosystem row, theme tokens and spacing come from
- * subzerodev-platform-ui-masthead (see the Navbar swizzle). This file owns only
- * the Docusaurus navbar that sits in the package's nav slot.
+ * subzerodev-platform-ui-masthead (see the Navbar swizzle). This file adapts
+ * the Docusaurus navbar and resets Infima's generic HR in the masthead.
  */
+/* Use the same one-pixel, high-contrast border as the apex masthead. A generic
+   Docusaurus HR has a background and a height; with border-box sizing the
+   shared package's border occupies that height and hides the background. */
+.mh-masthead .mh-rule {
+  background-color: transparent;
+  height: 0;
+  border-top-color: color-mix(in srgb, var(--mh-color-text) 75%, var(--mh-color-background));
+}
 /* The standard theme applies a fixed top bar. This masthead is deliberately
    in normal document flow so every route opens with the complete identity. */
 .mh-masthead .navbar.navbar--fixed-top {
