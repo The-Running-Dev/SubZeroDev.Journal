@@ -144,6 +144,10 @@ body {
 .mh-masthead .navbar__link:focus-visible svg,
 .mh-masthead .navbar__link--active { font-weight: 700; }
 
+.mh-masthead .navbar__link--active {
+  text-decoration: none;
+}
+
 .mh-masthead .navbar__link--active svg svg {
   fill: currentColor;
 }
@@ -201,6 +205,11 @@ body {
 .mh-masthead .navbar-sidebar .menu__link--active {
   background: transparent;
   color: var(--fg);
+}
+
+.mh-masthead .navbar-sidebar .menu__link--active {
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .mh-masthead .navbar-sidebar__close {
@@ -732,6 +741,20 @@ select:focus-visible {
   cursor: pointer;
 }
 .reading-controls button { display: inline-flex; align-items: center; gap: 0.4rem; }
+/* Match the apex's shared size and theme controls; keep the post-only focus
+   control's existing appearance and behaviour. */
+.mh-masthead .reading-controls button:not(.reading-controls__focus) {
+  min-width: 2.3rem;
+  justify-content: center;
+  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
+}
+.mh-masthead .reading-controls .reading-controls__size {
+  min-height: 2.52rem;
+}
+.mh-masthead .reading-controls button:not(.reading-controls__focus):focus-visible {
+  outline: 2px solid var(--mh-color-focus);
+  outline-offset: 2px;
+}
 html.blog-post-page .reading-controls button[aria-pressed='true']
 .blog-columns-bar { display: none; }
 @media (min-width: 997px) {
