@@ -86,7 +86,7 @@ async function drawer(page,site,label) {
   if(!(await toggle.isVisible()))return;
   await toggle.click();
   const active=page.locator('.navbar-sidebar .menu__link--active').first();
-  await active.waitFor({state:'visible',timeout:8000});
+  await active.waitFor({state:'visible',timeout:8000}); await page.waitForTimeout(250);
   const style=await active.evaluate(e=>{const s=getComputedStyle(e); return {decoration:s.textDecorationLine,weight:s.fontWeight};});
   eq(style.decoration,'none',label+' drawer active underline');
   eq(style.weight,'700',label+' drawer active weight');
@@ -109,19 +109,21 @@ async function drawer(page,site,label) {
         }
         for(const theme of ['dark','light']) for(const size of sizes) {
           const label=width+'px '+theme+' '+size;
-          for(const page of Object.values(pages)) { await setTheme(page,theme); await setSize(page,size); await page.mouse.move(1,1); }
+          for(const page of Object.values(pages)) { await setTheme(page,theme); await setSize(page,size); await page.mouse.move(1,1); await page.waitForTimeout(250); }
           const apex=await pages.apex.evaluate(probe);
           for(const site of ['journal','portfolio']) {
             const page=pages[site], raw=await page.evaluate(probe);
             try {parity(apex,raw,site+' '+label+' LIVE');}
             catch(err) {rawFailures++; console.log('LIVE DIFFERENCE '+site+' '+label+' '+err.message);}
             const style=await page.addStyleTag({content:overrides[site]});
+            await page.waitForTimeout(250); // Allow Portfolio's inherited colour transitions to settle.
             const candidate=await page.evaluate(probe);
             parity(apex,candidate,site+' '+label+' CANDIDATE');
             unchanged(raw,candidate,site+' '+label);
             console.log('PASS '+site+' '+label+' rule='+candidate.rule.border+' buttons='+candidate.size.width.toFixed(2)+'x'+candidate.size.height.toFixed(2)+', '+candidate.themeButton.width.toFixed(2)+'x'+candidate.themeButton.height.toFixed(2)+' overflow='+candidate.overflow);
             if(width===390 && theme==='dark' && size==='standard') await drawer(page,site,label);
             await style.evaluate(e=>e.remove());
+            await page.waitForTimeout(250);
           }
         }
       } finally {await Promise.all(Object.values(contexts).map(c=>c.close()));}
