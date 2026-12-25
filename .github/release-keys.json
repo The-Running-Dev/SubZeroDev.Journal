@@ -3,11 +3,11 @@
   "Repository": "The-Running-Dev/SubZeroDev.Journal",
   "Apps": [
     {
-      "AppSlug": "subzerodev-branch-updater",
+      "AppSlug": "subzerodev-pr-updater",
       "Repositories": [ "The-Running-Dev/SubZeroDev.Journal" ],
-      "ClientIdVariable": "BRANCH_UPDATER_APP_CLIENT_ID",
-      "PrivateKeySecret": "BRANCH_UPDATER_APP_PRIVATE_KEY",
-      "Environment": "branch-updater",
+      "ClientIdVariable": "PR_UPDATER_APP_CLIENT_ID",
+      "PrivateKeySecret": "PR_UPDATER_APP_PRIVATE_KEY",
+      "Environment": "pr-updater",
       "Permissions": { "contents": "write", "pull_requests": "read" }
     }
   ]

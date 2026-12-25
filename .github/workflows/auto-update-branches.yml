@@ -5,7 +5,7 @@ name: Auto-update branches
 # This merges main into them and resolves conflicts; the required checks then run
 # on the result as usual. build/Update-AutoMergeBranch.ps1 has the rules.
 #
-# Pushes as the GitHub App subzerodev-branch-updater, installed on this repository
+# Pushes as the GitHub App subzerodev-pr-updater, installed on this repository
 # only, with Contents write and Pull requests read. GITHUB_TOKEN cannot stand in:
 # a push made with it starts no workflow runs, so the required checks would never
 # report. Set the app up with Initialize-ReleaseApp.ps1 in SubZeroDev.Automation,
@@ -41,15 +41,15 @@ jobs:
         timeout-minutes: 20
         # Only main may use this environment, so no other branch can read the key.
         environment:
-            name: branch-updater
+            name: pr-updater
             deployment: false
         steps:
             - name: Create app token
               id: app-token
               uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
               with:
-                  client-id: ${{ vars.BRANCH_UPDATER_APP_CLIENT_ID }}
-                  private-key: ${{ secrets.BRANCH_UPDATER_APP_PRIVATE_KEY }}
+                  client-id: ${{ vars.PR_UPDATER_APP_CLIENT_ID }}
+                  private-key: ${{ secrets.PR_UPDATER_APP_PRIVATE_KEY }}
                   permission-contents: write
                   permission-pull-requests: read
 

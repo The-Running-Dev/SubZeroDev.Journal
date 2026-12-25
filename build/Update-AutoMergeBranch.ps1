@@ -314,8 +314,8 @@ function Update-Branch {
     try {
         [void] (Invoke-Git $RepositoryPath @('worktree', 'add', '--quiet', '--detach', $folder, $head))
         $identity = @(
-            '-c', 'user.name=subzerodev-branch-updater[bot]'
-            '-c', 'user.email=subzerodev-branch-updater[bot]@users.noreply.github.com'
+            '-c', 'user.name=subzerodev-pr-updater[bot]'
+            '-c', 'user.email=subzerodev-pr-updater[bot]@users.noreply.github.com'
             '-c', 'commit.gpgSign=false'
         )
         # diff3 also shows what the passage was before, which is what tells an
