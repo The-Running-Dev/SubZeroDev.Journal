@@ -306,3 +306,9 @@ Context: `subzerodev-platform-ui-masthead` 0.0.5 ships the high-contrast divider
 Chosen: Move `BASE_IMAGE` to the Docs-Template image carrying 0.0.5 and delete the `border-top-color` override. The artifact gate now checks the preset's `--mh-color-rule` value in the built stylesheet. The height and background reset stays, because it answers Infima's HR styling.
 Rejected: Keeping the override (a second copy of the package's colour). Dropping the colour check (a later package or theme change could lower the contrast unnoticed).
 Reversibility: cheap
+
+### 2026-12-25 — Check for waiting branches on a schedule
+Context: The branch updater ran on `pull_request_target` when auto-merge was enabled, for a PR that is already behind at that moment. GitHub blocks that event in public repositories by default, so the run failed to start.
+Chosen: Run the updater every 15 minutes as well as after every push to `main`. A PR that is already behind is picked up by the next scheduled run.
+Rejected: An Actions policy that allows `pull_request_target` (loosens a security default to save a short wait). The `pull_request` event (does not run while the branch has conflicts, and runs outside `main`, which the key's environment refuses).
+Reversibility: cheap
