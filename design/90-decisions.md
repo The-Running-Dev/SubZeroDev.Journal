@@ -277,6 +277,12 @@ Chosen: Adopt the kit wording: the symptom names what the reporter was doing, ex
 Rejected: **Retain the shorter `Expected <what>, got <what>` prompt** — more compact and familiar, but it encourages a diagnosis-shaped summary and leaves this installed template deliberately divergent from the shared source without a repository-specific need.
 Reversibility: cheap
 
+### 2026-12-23 — Update branches that are waiting on auto-merge
+Context: `main` requires an up-to-date branch and auto-merge does not update branches, so a post PR stayed open with passing checks after other posts merged. Two posts in one series also conflict on the series page. The owner wants neither to need manual work.
+Chosen: Keep the requirement. A workflow merges `main` into every open, non-draft, same-repository PR that has auto-merge enabled and is behind. Two new entries on a series page are both kept; Claude combines other text conflicts, limited to the conflicting passages and to words already in the file. Conflicts under `.github/`, in binary files, and in files one side deleted are reported instead. It pushes as `subzerodev-pr-updater`, a GitHub App installed on this repository only, whose key sits in an environment that only `main` can use. A resolved conflict merges without a person reading it if the required checks pass.
+Rejected: Turning the requirement off would let two PRs that each pass alone merge into a broken `main`, and leaves conflicts to the owner. A merge queue needs an organization-owned repository and does not resolve conflicts. A personal access token acts as the owner and expires. `GITHUB_TOKEN` pushes start no check runs. The existing infrastructure dispatch app exists for deployment and would need wider installation and permissions. Keeping both sides of every conflict duplicates edited lines and breaks code.
+Reversibility: cheap
+
 ### 2026-12-24 — Restore chronological recent posts to the Journal home
 Context: Newly published entries were hard to find on the home page because it showed four stories and four software entries, deduplicating the latter by topic. The user explicitly requested the latest entries chronologically regardless of category.
 Chosen: The home page uses the first ten entries of the existing complete public Journal index, newest publication date first with its existing deterministic slug tie-break. It links to the full Journal for older entries. Keep the chronicle, starting-point, topic and State of Dev discovery links after the chronology; preserve the existing public routes, feeds, archive and filters. Check the rendered latest-post sequence against the full index in the production artifact gate. This supersedes the earlier home-page layout and pagination-partition choice, without changing narrative reading order.
@@ -293,6 +299,12 @@ Reversibility: cheap
 Context: The shared masthead package ships a rendered-page accessibility audit, and nothing checked the Journal's masthead controls or mobile drawer after hydration.
 Chosen: `build/masthead-checks` is a small Node project with `subzerodev-platform-ui-masthead`, `playwright` and `axe-core` pinned as development dependencies, run by the shared docs workflow after the build. Its findings are fixed in `custom.css`: no motion in the masthead under reduced motion, and readable search key hints.
 Rejected: A `docs/package.json` (crosses the immutable-template boundary). Adding the dependencies to Docs-Template (every site built from it would carry a browser driver for one site's checks). Lighthouse (audits a URL and does not exercise the controls).
+Reversibility: cheap
+
+### 2026-12-25 — Take the masthead divider colour from the package
+Context: `subzerodev-platform-ui-masthead` 0.0.5 ships the high-contrast divider colour in its SubZeroDev preset, so the local override repeats it.
+Chosen: Move `BASE_IMAGE` to the Docs-Template image carrying 0.0.5 and delete the `border-top-color` override. The artifact gate now checks the preset's `--mh-color-rule` value in the built stylesheet. The height and background reset stays, because it answers Infima's HR styling.
+Rejected: Keeping the override (a second copy of the package's colour). Dropping the colour check (a later package or theme change could lower the contrast unnoticed).
 Reversibility: cheap
 
 ### 2026-12-25 — Test entry for the pull request updater

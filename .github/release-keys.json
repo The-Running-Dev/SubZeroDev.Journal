@@ -1,0 +1,14 @@
+{
+  "SchemaVersion": 1,
+  "Repository": "The-Running-Dev/SubZeroDev.Journal",
+  "Apps": [
+    {
+      "AppSlug": "subzerodev-pr-updater",
+      "Repositories": [ "The-Running-Dev/SubZeroDev.Journal" ],
+      "ClientIdVariable": "PR_UPDATER_APP_CLIENT_ID",
+      "PrivateKeySecret": "PR_UPDATER_APP_PRIVATE_KEY",
+      "Environment": "pr-updater",
+      "Permissions": { "contents": "write", "pull_requests": "read" }
+    }
+  ]
+}
