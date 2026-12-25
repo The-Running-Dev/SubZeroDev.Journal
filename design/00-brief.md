@@ -93,9 +93,11 @@ pull-request queue and `tools/blog-mcp` scheduler.
 
 ## Definition of done
 
-- The home page at `/` no longer presents a chronological feed as its primary experience, and
-  chronological browsing (`/`, `/page/N`, `/archive/`) still reaches every published entry with no
-  gap and no duplicate.
+- The home page at `/` presents the five latest publicly listed posts, newest first, regardless
+  of category or topic, followed by the Stories and Life and Software and Projects columns
+  and the remaining editorial discovery. Its Latest Posts section links to
+  `/journal/`, which reaches every published entry without filtering by default; existing
+  `/page/N` and `/archive/` routes remain available.
 - Every published entry is reachable through the Journal.
 - Chronicles are independently browsable; each has a landing page with title, description, its
   entries, optional reading order and starting point, and links to related chronicles.

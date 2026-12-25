@@ -282,3 +282,21 @@ Context: `main` requires an up-to-date branch and auto-merge does not update bra
 Chosen: Keep the requirement. A workflow merges `main` into every open, non-draft, same-repository PR that has auto-merge enabled and is behind. Two new entries on a series page are both kept; Claude combines other text conflicts, limited to the conflicting passages and to words already in the file. Conflicts under `.github/`, in binary files, and in files one side deleted are reported instead. It pushes as `subzerodev-branch-updater`, a GitHub App installed on this repository only, whose key sits in an environment that only `main` can use. A resolved conflict merges without a person reading it if the required checks pass.
 Rejected: Turning the requirement off would let two PRs that each pass alone merge into a broken `main`, and leaves conflicts to the owner. A merge queue needs an organization-owned repository and does not resolve conflicts. A personal access token acts as the owner and expires. `GITHUB_TOKEN` pushes start no check runs. The existing infrastructure dispatch app exists for deployment and would need wider installation and permissions. Keeping both sides of every conflict duplicates edited lines and breaks code.
 Reversibility: cheap
+
+### 2026-12-24 — Restore chronological recent posts to the Journal home
+Context: Newly published entries were hard to find on the home page because it showed four stories and four software entries, deduplicating the latter by topic. The user explicitly requested the latest entries chronologically regardless of category.
+Chosen: The home page uses the first ten entries of the existing complete public Journal index, newest publication date first with its existing deterministic slug tie-break. It links to the full Journal for older entries. Keep the chronicle, starting-point, topic and State of Dev discovery links after the chronology; preserve the existing public routes, feeds, archive and filters. Check the rendered latest-post sequence against the full index in the production artifact gate. This supersedes the earlier home-page layout and pagination-partition choice, without changing narrative reading order.
+Rejected: **Separate category quotas or topic deduplication** — can omit a more recent entry. **Unbounded home feed** — duplicates the complete Journal and makes its discovery sections harder to reach.
+Reversibility: cheap
+
+### 2026-12-24 — Retain editorial columns beneath the five newest posts
+Context: The user liked the chronological feed from PR #420 but explicitly wanted the previous secondary category layout retained and the latest feed limited to five for local preview.
+Chosen: Keep the five newest public posts unfiltered at the top. Restore the exact previous Stories and life and Software and projects columns, their original responsive grid, stream links and State of Dev callout. Select column entries only from the remainder of the public index; retain the old secondary software label diversity. Leave Chronicles, starting points, topics and public routes unchanged.
+Rejected: **Keep ten posts and remove the columns** — loses the requested discovery layout. **Restore the old single-post Latest layout** — again risks hiding newly published posts. **Repeat the latest five in the columns** — unnecessarily repeats the chronology.
+Reversibility: cheap
+
+### 2026-12-25 — The masthead is checked in a browser on every build
+Context: The shared masthead package ships a rendered-page accessibility audit, and nothing checked the Journal's masthead controls or mobile drawer after hydration.
+Chosen: `build/masthead-checks` is a small Node project with `subzerodev-platform-ui-masthead`, `playwright` and `axe-core` pinned as development dependencies, run by the shared docs workflow after the build. Its findings are fixed in `custom.css`: no motion in the masthead under reduced motion, and readable search key hints.
+Rejected: A `docs/package.json` (crosses the immutable-template boundary). Adding the dependencies to Docs-Template (every site built from it would carry a browser driver for one site's checks). Lighthouse (audits a URL and does not exercise the controls).
+Reversibility: cheap

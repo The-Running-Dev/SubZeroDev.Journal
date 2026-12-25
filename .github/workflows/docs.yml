@@ -14,4 +14,9 @@ jobs:
     with:
       output: artifacts/docs
       pre-build: ./build/Test-Documentation.ps1
+      # Browser checks of the masthead over the built site: the package's accessibility audit and the
+      # controls and mobile drawer.
+      node-project: build/masthead-checks
+      node-scripts: test
+      browser: true
       post-build: ./build/Test-DocumentationArtifact.ps1

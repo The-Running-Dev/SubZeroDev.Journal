@@ -72,9 +72,17 @@ body {
 
 /*
  * The masthead's identity, ecosystem row, theme tokens and spacing come from
- * subzerodev-platform-ui-masthead (see the Navbar swizzle). This file owns only
- * the Docusaurus navbar that sits in the package's nav slot.
+ * subzerodev-platform-ui-masthead (see the Navbar swizzle). This file adapts
+ * the Docusaurus navbar and resets Infima's generic HR in the masthead.
  */
+/* Use the same one-pixel, high-contrast border as the apex masthead. A generic
+   Docusaurus HR has a background and a height; with border-box sizing the
+   shared package's border occupies that height and hides the background. */
+.mh-masthead .mh-rule {
+  background-color: transparent;
+  height: 0;
+  border-top-color: color-mix(in srgb, var(--mh-color-text) 75%, var(--mh-color-background));
+}
 /* The standard theme applies a fixed top bar. This masthead is deliberately
    in normal document flow so every route opens with the complete identity. */
 .mh-masthead .navbar.navbar--fixed-top {
@@ -136,6 +144,10 @@ body {
 .mh-masthead .navbar__link:focus-visible svg,
 .mh-masthead .navbar__link--active { font-weight: 700; }
 
+.mh-masthead .navbar__link.navbar__link--active {
+  text-decoration: none;
+}
+
 .mh-masthead .navbar__link--active svg svg {
   fill: currentColor;
 }
@@ -193,6 +205,11 @@ body {
 .mh-masthead .navbar-sidebar .menu__link--active {
   background: transparent;
   color: var(--fg);
+}
+
+.mh-masthead .navbar-sidebar .menu__link--active {
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .mh-masthead .navbar-sidebar__close {
@@ -724,6 +741,20 @@ select:focus-visible {
   cursor: pointer;
 }
 .reading-controls button { display: inline-flex; align-items: center; gap: 0.4rem; }
+/* Match the apex's shared size and theme controls; keep the post-only focus
+   control's existing appearance and behaviour. */
+.mh-masthead .reading-controls button:not(.reading-controls__focus) {
+  min-width: 2.3rem;
+  justify-content: center;
+  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
+}
+.mh-masthead .reading-controls .reading-controls__size {
+  min-height: 2.52rem;
+}
+.mh-masthead .reading-controls button:not(.reading-controls__focus):focus-visible {
+  outline: 2px solid var(--mh-color-focus);
+  outline-offset: 2px;
+}
 html.blog-post-page .reading-controls button[aria-pressed='true']
 .blog-columns-bar { display: none; }
 @media (min-width: 997px) {
@@ -836,9 +867,8 @@ html.blog-post-page .reading-controls__focus { display: inline-flex !important; 
 .journal-entry time { display: block; font-size: 0.86rem; color: var(--fg-muted); margin-bottom: 0.35rem; }
 .journal-home-columns aside .journal-entry:last-child { margin-bottom: 1.5rem; }
 .journal-latest { margin-bottom: 2rem; }
-.journal-latest .journal-entry { border-bottom: 0; padding-top: 0.4rem; }
-.journal-latest .journal-entry h3 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.3; }
-.journal-latest .journal-entry > p { max-width: 80ch; font-size: 1.05rem; }
+.journal-latest .journal-entry:first-child h3 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.3; }
+.journal-latest .journal-entry:first-child > p { max-width: 80ch; font-size: 1.05rem; }
 .journal-streams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); align-items: start; margin-bottom: 2rem; }
 .journal-streams .journal-entries { max-width: none; }
 .journal-state-of-dev { margin: 1rem 0 0; padding-top: 0.75rem; border-top: 1px dashed var(--rule); color: var(--fg-muted); }
@@ -888,3 +918,21 @@ html.blog-post-page .reading-controls__focus { display: inline-flex !important; 
 .journal-post-links > div { margin-block: 0.5rem; }
 .journal-post-links ul { display: inline; padding: 0; }
 .journal-post-links li { display: inline-block; margin: 0 0 0.4rem 0.7rem; }
+
+/* The masthead has no motion at all under reduced motion: the masthead package's audit counts a
+   near-zero duration as motion, and the search plugin animates its loading ring. */
+@media (prefers-reduced-motion: reduce) {
+  .mh-masthead *,
+  .mh-masthead *::before,
+  .mh-masthead *::after,
+  .mh-masthead {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* The search box's key hints are too faint on the light theme. */
+.mh-masthead .navbar__search kbd {
+  color: var(--mh-color-text-muted);
+  background: var(--mh-color-background);
+}

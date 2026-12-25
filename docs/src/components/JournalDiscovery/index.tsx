@@ -76,9 +76,12 @@ function Stream({ id, title, entries, all, children }: { id: string; title: stri
 
 export function Home(): React.JSX.Element {
   const { posts, startingPoints, featuredCollections, topicGroups, latestStateOfDev } = useJournal();
-  const [latest, ...rest] = posts;
+  // Discovery already orders all public posts by publication date, then slug.
+  // Keep the same chronological prefix as the complete Journal index.
+  const latest = posts.slice(0, 5);
+  const rest = posts.slice(latest.length);
   const stories = rest.filter((post) => post.stream === 'stories').slice(0, 4);
-  // One entry per series or topic, so a busy series cannot fill the whole column.
+  // Diversity is only for the secondary software column, never the latest feed.
   const seen = new Set<string>();
   const software = rest.filter((post) => {
     if (post.stream !== 'software' || seen.has(post.label)) return false;
@@ -88,16 +91,12 @@ export function Home(): React.JSX.Element {
   return (
     <Page title="Life, software, and everything in between." description="Stories, observations, and experiments. Some involve code. Others involve dogs, motorcycles, family, or Lucifer asking perfectly reasonable questions.">
       <section className="journal-latest" aria-labelledby="latest-title">
-        <h2 id="latest-title">Latest</h2>
-        <article className="journal-entry">
-          <time dateTime={latest.date}>{formatDate(latest.date)}{latest.label && <> · {latest.label}</>}</time>
-          <h3><Link to={latest.href}>{latest.title}</Link></h3>
-          <p>{latest.description}</p>
-        </article>
+        <div className="journal-section-heading"><h2 id="latest-title">Latest Posts</h2><Link to="/journal/">All entries</Link></div>
+        <EntryList entries={latest} dates />
       </section>
       <div className="journal-streams">
-        <Stream id="stories-title" title="Stories and life" entries={stories} all={{ to: '/journal/?stream=stories', label: 'All stories' }} />
-        <Stream id="software-title" title="Software and projects" entries={software} all={{ to: '/journal/?stream=software', label: 'All software' }}>
+        <Stream id="stories-title" title="Stories and Life" entries={stories} all={{ to: '/journal/?stream=stories', label: 'All stories' }} />
+        <Stream id="software-title" title="Software and Projects" entries={software} all={{ to: '/journal/?stream=software', label: 'All software' }}>
           {latestStateOfDev && <p className="journal-state-of-dev">This week: <Link to={latestStateOfDev.href}>{latestStateOfDev.title}</Link></p>}
         </Stream>
       </div>
@@ -110,7 +109,7 @@ export function Home(): React.JSX.Element {
         </div>
       </section>
       <section className="journal-band" aria-labelledby="new-title">
-        <div className="journal-section-heading"><h2 id="new-title">New here?</h2><Link to="/about/">More about me</Link></div>
+        <div className="journal-section-heading"><h2 id="new-title">New Here?</h2><Link to="/about/">More about me</Link></div>
         <div className="journal-chronicle-row">
           {startingPoints.map((entry) => (
             <article key={entry.href}><h3><Link to={entry.href}>{entry.title}</Link></h3><p>{entry.description}</p></article>
@@ -118,7 +117,7 @@ export function Home(): React.JSX.Element {
         </div>
       </section>
       <section className="journal-band" aria-labelledby="topics-title">
-        <div className="journal-section-heading"><h2 id="topics-title">Browse by topic</h2><Link to="/tags/">All topics</Link></div>
+        <div className="journal-section-heading"><h2 id="topics-title">Browse by Topic</h2><Link to="/tags/">All topics</Link></div>
         <p className="journal-topic-links">{topicGroups.map((group) => <Link key={group.title} to="/tags/">{group.title}</Link>)}</p>
       </section>
     </Page>

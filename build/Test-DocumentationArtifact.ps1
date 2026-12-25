@@ -209,6 +209,23 @@ $mastheadRequiredText = @(
     '>Docs</a>'
 )
 
+# The shared HR must remain an apex-style one-pixel border rather than the
+# generic Infima HR with a low-contrast border and a colored background.
+# Verify the actual stylesheet referenced by the generated homepage.
+$mastheadHomeHtml = Get-ArtifactContent -RelativePath 'index.html'
+$mastheadStylesheet = [regex]::Match($mastheadHomeHtml, '<link\b(?=[^>]*\brel="stylesheet")[^>]*\bhref="/(assets/css/styles\.[^"]+\.css)"')
+if (-not $mastheadStylesheet.Success) {
+    throw 'The homepage is missing its generated stylesheet.'
+}
+$mastheadCss = Get-ArtifactContent -RelativePath $mastheadStylesheet.Groups[1].Value
+$ruleStyle = [regex]::Match($mastheadCss, '\.mh-masthead\s+\.mh-rule\s*\{([^{}]+)\}')
+if (-not $ruleStyle.Success -or
+    $ruleStyle.Groups[1].Value -notmatch '(?:^|;)\s*height\s*:\s*0(?:px)?\s*(?:;|$)' -or
+    $ruleStyle.Groups[1].Value -notmatch '(?:^|;)\s*background(?:-color)?\s*:\s*(?:transparent|#0000|#00000000|rgba\(0,\s*0,\s*0,\s*0\))\s*(?:;|$)' -or
+    $ruleStyle.Groups[1].Value -notmatch 'border-top-color\s*:\s*color-mix\(\s*in srgb\s*,\s*var\(--mh-color-text\)\s+75%\s*,\s*var\(--mh-color-background\)\s*\)') {
+    throw "The masthead HR must use the same high-contrast border as the apex site. Found: '$($ruleStyle.Value)'."
+}
+
 $representativeRoutes = @('index.html', 'lucifer-discovers-recursive-bureaucracy/index.html', 'about/index.html', 'docs/index.html')
 
 # The footer bar mirrors the masthead's sibling sites, plus Home, on the same
@@ -284,8 +301,76 @@ Assert-ArtifactContent -RelativePath 'index.html' -ExpectedText @(
 )
 
 # Discovery must render useful content without JavaScript as well.
-Assert-ArtifactContent -RelativePath 'index.html' -ExpectedText @('Life, software, and everything in between.', 'Latest', 'Follow a Chronicle', 'New here?')
+Assert-ArtifactContent -RelativePath 'index.html' -ExpectedText @('Life, software, and everything in between.', 'Latest Posts', 'Stories and Life', 'Software and Projects', 'Follow a Chronicle', 'New Here?', 'Browse by Topic')
 Assert-ArtifactContent -RelativePath 'journal/index.html' -ExpectedText @('Find an entry', 'Archive by year', 'entries')
+
+# The home page must be the chronological prefix of the complete public
+# Journal. Compare the rendered entry links, not topic labels or fixtures
+# tied to particular posts, so a busy topic cannot suppress a new entry.
+function Get-JournalEntryHrefs {
+    param ([Parameter(Mandatory)][string] $Html)
+
+    foreach ($entry in [regex]::Matches($Html, '(?s)<article\b(?=[^>]*\bclass="journal-entry")[^>]*>.*?</article>')) {
+        $link = [regex]::Match($entry.Value, '<h3\b[^>]*>\s*<a\b[^>]*\bhref="([^"]+)"')
+        if (-not $link.Success) {
+            throw 'A Journal entry is missing its title link.'
+        }
+        $link.Groups[1].Value
+    }
+}
+
+$homeHtml = Get-ArtifactContent -RelativePath 'index.html'
+$latestSection = [regex]::Match($homeHtml, '(?s)<section\b(?=[^>]*\baria-labelledby="latest-title")[^>]*>.*?</section>')
+if (-not $latestSection.Success) {
+    throw 'The home page is missing its Latest Posts section.'
+}
+if ($latestSection.Value -cnotmatch '<a\b[^>]*\bhref="/journal/"[^>]*>All entries</a>') {
+    throw 'The home page Latest Posts section must link to the complete Journal.'
+}
+$journalLinks = @(Get-JournalEntryHrefs -Html (Get-ArtifactContent -RelativePath 'journal/index.html'))
+$expectedLatest = @($journalLinks | Select-Object -First 5)
+$actualLatest = @(Get-JournalEntryHrefs -Html $latestSection.Value)
+if ($expectedLatest.Count -eq 0 -or $actualLatest.Count -ne $expectedLatest.Count) {
+    throw "Expected $($expectedLatest.Count) chronological posts on the home page; found $($actualLatest.Count)."
+}
+for ($index = 0; $index -lt $expectedLatest.Count; $index++) {
+    if ($actualLatest[$index] -cne $expectedLatest[$index]) {
+        throw "Home entry $($index + 1) must be '$($expectedLatest[$index])', not '$($actualLatest[$index])'."
+    }
+}
+# Restore the editorial streams below the latest feed, without re-listing
+# its entries or allowing the streams to affect the chronological prefix.
+$streamSpecs = @(
+    @{ Id = 'stories-title'; Query = 'stories'; Label = 'All stories' }
+    @{ Id = 'software-title'; Query = 'software'; Label = 'All software' }
+)
+$previousSectionEnd = $latestSection.Index + $latestSection.Length
+$listedHrefs = @($actualLatest)
+foreach ($streamSpec in $streamSpecs) {
+    $streamSection = [regex]::Match($homeHtml, '(?s)<section\b(?=[^>]*\baria-labelledby="' + $streamSpec.Id + '")[^>]*>.*?</section>')
+    if (-not $streamSection.Success -or $streamSection.Index -lt $previousSectionEnd) {
+        throw "The '$($streamSpec.Id)' section must follow the latest posts in the home layout."
+    }
+    $streamLinkPattern = '<a\b[^>]*\bhref="/journal/\?stream=' + $streamSpec.Query + '"[^>]*>' + $streamSpec.Label + '</a>'
+    if ($streamSection.Value -cnotmatch $streamLinkPattern) {
+        throw "The '$($streamSpec.Id)' section must link to its filtered Journal."
+    }
+    $streamHrefs = @(Get-JournalEntryHrefs -Html $streamSection.Value)
+    if ($streamHrefs.Count -gt 4) {
+        throw "The '$($streamSpec.Id)' section must show at most four entries."
+    }
+    foreach ($href in $streamHrefs) {
+        if ($listedHrefs -ccontains $href -or $journalLinks -cnotcontains $href) {
+            throw "Invalid or repeated home stream entry: '$href'."
+        }
+        $listedHrefs += $href
+    }
+    $previousSectionEnd = $streamSection.Index + $streamSection.Length
+}
+$chroniclesSection = [regex]::Match($homeHtml, '<section\b(?=[^>]*\baria-labelledby="chronicles-title")[^>]*>')
+if (-not $chroniclesSection.Success -or $chroniclesSection.Index -lt $previousSectionEnd) {
+    throw 'The restored home streams must precede the Chronicle discovery section.'
+}
 Assert-ArtifactContent -RelativePath 'chronicles/index.html' -ExpectedText @('Discount Store Marcus Aurelius', 'Vehicle History', 'Lucifer Chronicles')
 Assert-ArtifactContent -RelativePath 'projects/index.html' -ExpectedText @('Game Engine', 'Neo')
 Assert-ArtifactContent -RelativePath 'tags/index.html' -ExpectedText @('Software &amp; Systems', 'People &amp; Relationships', 'Thinking &amp; Identity', 'Everyday Life', 'Places &amp; Society')
