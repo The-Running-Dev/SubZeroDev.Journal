@@ -18,12 +18,12 @@ name: Auto-update branches
 "on":
     push:
         branches: [main]
-    # For a pull request that is already behind when auto-merge is enabled.
-    # pull_request_target runs main's copy of this file and script. The branches
-    # are only merged as text; nothing from them is run.
-    pull_request_target:
-        types: [auto_merge_enabled]
-        branches: [main]
+    # For a pull request that is already behind when auto-merge is enabled, which
+    # no push to main follows. The event for that moment is not usable: GitHub
+    # blocks pull_request_target in public repositories by default, and
+    # pull_request does not run while a branch has conflicts.
+    schedule:
+        - cron: '7,22,37,52 * * * *'
     workflow_dispatch:
 
 permissions:
