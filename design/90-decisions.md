@@ -288,3 +288,9 @@ Context: The user liked the chronological feed from PR #420 but explicitly wante
 Chosen: Keep the five newest public posts unfiltered at the top. Restore the exact previous Stories and life and Software and projects columns, their original responsive grid, stream links and State of Dev callout. Select column entries only from the remainder of the public index; retain the old secondary software label diversity. Leave Chronicles, starting points, topics and public routes unchanged.
 Rejected: **Keep ten posts and remove the columns** — loses the requested discovery layout. **Restore the old single-post Latest layout** — again risks hiding newly published posts. **Repeat the latest five in the columns** — unnecessarily repeats the chronology.
 Reversibility: cheap
+
+### 2026-12-25 — The masthead is checked in a browser on every build
+Context: The shared masthead package ships a rendered-page accessibility audit, and nothing checked the Journal's masthead controls or mobile drawer after hydration.
+Chosen: `build/masthead-checks` is a small Node project with `subzerodev-platform-ui-masthead`, `playwright` and `axe-core` pinned as development dependencies, run by the shared docs workflow after the build. Its findings are fixed in `custom.css`: no motion in the masthead under reduced motion, and readable search key hints.
+Rejected: A `docs/package.json` (crosses the immutable-template boundary). Adding the dependencies to Docs-Template (every site built from it would carry a browser driver for one site's checks). Lighthouse (audits a URL and does not exercise the controls).
+Reversibility: cheap
