@@ -918,3 +918,21 @@ html.blog-post-page .reading-controls__focus { display: inline-flex !important; 
 .journal-post-links > div { margin-block: 0.5rem; }
 .journal-post-links ul { display: inline; padding: 0; }
 .journal-post-links li { display: inline-block; margin: 0 0 0.4rem 0.7rem; }
+
+/* The masthead has no motion at all under reduced motion: the masthead package's audit counts a
+   near-zero duration as motion, and the search plugin animates its loading ring. */
+@media (prefers-reduced-motion: reduce) {
+  .mh-masthead *,
+  .mh-masthead *::before,
+  .mh-masthead *::after,
+  .mh-masthead {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* The search box's key hints are too faint on the light theme. */
+.mh-masthead .navbar__search kbd {
+  color: var(--mh-color-text-muted);
+  background: var(--mh-color-background);
+}

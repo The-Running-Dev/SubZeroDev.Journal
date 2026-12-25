@@ -1,0 +1,14 @@
+{
+  "name": "journal-masthead-checks",
+  "private": true,
+  "type": "module",
+  "description": "Browser checks of the built Journal's masthead.",
+  "scripts": {
+    "test": "node --test checks.test.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.63.0",
+    "subzerodev-platform-ui-masthead": "0.0.5"
+  }
+}
