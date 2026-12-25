@@ -294,3 +294,9 @@ Context: The shared masthead package ships a rendered-page accessibility audit, 
 Chosen: `build/masthead-checks` is a small Node project with `subzerodev-platform-ui-masthead`, `playwright` and `axe-core` pinned as development dependencies, run by the shared docs workflow after the build. Its findings are fixed in `custom.css`: no motion in the masthead under reduced motion, and readable search key hints.
 Rejected: A `docs/package.json` (crosses the immutable-template boundary). Adding the dependencies to Docs-Template (every site built from it would carry a browser driver for one site's checks). Lighthouse (audits a URL and does not exercise the controls).
 Reversibility: cheap
+
+### 2026-12-25 — Test entry for the pull request updater
+Context: A throwaway entry that conflicts with the newest entry on main.
+Chosen: Let the updater combine both entries, then close this pull request without merging it.
+Rejected: Merging it.
+Reversibility: cheap
