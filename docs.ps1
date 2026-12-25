@@ -50,7 +50,7 @@ param(
     [switch]$BuildOnly,
     [int]$Port = 3000,
     [string]$Tag = 'subzerodev-blog-docs',
-    [string]$BaseImage = 'ghcr.io/the-running-dev/docs-template@sha256:652a89349c839baa1c492c352ba4619bacf0c08c084047c6ae432379e0e5ce3e',
+    [string]$BaseImage = 'ghcr.io/the-running-dev/docs-template@sha256:b4746e081cec2bfa008db045c8fe28ee1bb89e1ab4e7be80fedbe849b95f4dfc',
     [switch]$NoHomepage
 )
 
