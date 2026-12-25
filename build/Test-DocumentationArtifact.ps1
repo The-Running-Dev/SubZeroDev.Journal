@@ -222,7 +222,7 @@ $ruleStyle = [regex]::Match($mastheadCss, '\.mh-masthead\s+\.mh-rule\s*\{([^{}]+
 if (-not $ruleStyle.Success -or
     $ruleStyle.Groups[1].Value -notmatch '(?:^|;)\s*height\s*:\s*0(?:px)?\s*(?:;|$)' -or
     $ruleStyle.Groups[1].Value -notmatch '(?:^|;)\s*background(?:-color)?\s*:\s*(?:transparent|#0000|#00000000|rgba\(0,\s*0,\s*0,\s*0\))\s*(?:;|$)' -or
-    $ruleStyle.Groups[1].Value -notmatch 'border-top-color\s*:\s*color-mix\(\s*in srgb\s*,\s*var\(--mh-color-text\)\s+75%\s*,\s*var\(--mh-color-background\)\s*\)') {
+    $mastheadCss -notmatch '--mh-color-rule\s*:\s*color-mix\(\s*in srgb\s*,\s*var\(--mh-color-text\)\s+75%\s*,\s*var\(--mh-color-background\)\s*\)') {
     throw "The masthead HR must use the same high-contrast border as the apex site. Found: '$($ruleStyle.Value)'."
 }
 

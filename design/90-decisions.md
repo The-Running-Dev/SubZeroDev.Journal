@@ -300,3 +300,9 @@ Context: The shared masthead package ships a rendered-page accessibility audit, 
 Chosen: `build/masthead-checks` is a small Node project with `subzerodev-platform-ui-masthead`, `playwright` and `axe-core` pinned as development dependencies, run by the shared docs workflow after the build. Its findings are fixed in `custom.css`: no motion in the masthead under reduced motion, and readable search key hints.
 Rejected: A `docs/package.json` (crosses the immutable-template boundary). Adding the dependencies to Docs-Template (every site built from it would carry a browser driver for one site's checks). Lighthouse (audits a URL and does not exercise the controls).
 Reversibility: cheap
+
+### 2026-12-25 — Take the masthead divider colour from the package
+Context: `subzerodev-platform-ui-masthead` 0.0.5 ships the high-contrast divider colour in its SubZeroDev preset, so the local override repeats it.
+Chosen: Move `BASE_IMAGE` to the Docs-Template image carrying 0.0.5 and delete the `border-top-color` override. The artifact gate now checks the preset's `--mh-color-rule` value in the built stylesheet. The height and background reset stays, because it answers Infima's HR styling.
+Rejected: Keeping the override (a second copy of the package's colour). Dropping the colour check (a later package or theme change could lower the contrast unnoticed).
+Reversibility: cheap
