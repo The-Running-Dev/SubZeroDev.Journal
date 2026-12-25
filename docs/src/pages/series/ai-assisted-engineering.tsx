@@ -101,6 +101,13 @@ export default function AiAssistedEngineering(): React.JSX.Element {
           description: 'An extension of Patrick Farrell’s process-first approach to agentic teams, applied to software engineering, reusable capabilities, contracts, persistent context and verification.',
           href: '/the-agentic-team-is-the-system/'
         },
+        {
+          label: 'Journal',
+          title: 'The Contamination Effect: I Just Wanted the Blog to Read Itself',
+          description:
+            'How podcast narration spread across independent applications, and why LLMs have changed which ideas are practical to implement.',
+          href: '/the-contamination-effect/'
+        },
       ]}
     />
   );
