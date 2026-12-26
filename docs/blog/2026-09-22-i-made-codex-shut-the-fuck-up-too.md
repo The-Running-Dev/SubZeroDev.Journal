@@ -50,6 +50,36 @@ Tell me what happened.
 Then stop.
 ```
 
+# Or Install It Automatically
+
+Don't feel like hand-editing this shit?
+
+There's an [installer](https://github.com/The-Running-Dev/SubZeroDev.TerseReport). It needs Node.js 22+ and Git:
+
+```sh
+npx github:The-Running-Dev/SubZeroDev.TerseReport codex
+```
+
+It sets `model_verbosity = "low"` and `model_reasoning_summary = "none"` in `~/.codex/config.toml`, and adds the completion-report rules to `~/.codex/AGENTS.md` (or `AGENTS.override.md`, if you use one).
+
+It shows every change and asks before writing. If you already gave a setting a different value, it leaves it alone and tells you.
+
+The tool output limit, compaction threshold, skill catalog budget, and subagent ceiling further down are optional:
+
+```sh
+npx github:The-Running-Dev/SubZeroDev.TerseReport codex --economy
+```
+
+These change how Codex works, not just how it reports: long command output gets cut, and conversations compact sooner. Your model and reasoning effort are still yours to set.
+
+To undo it:
+
+```sh
+npx github:The-Running-Dev/SubZeroDev.TerseReport uninstall
+```
+
+If you'd rather know what you're installing, the rest of this post is the manual version.
+
 # The Five-Minute Version
 
 Codex keeps its user configuration here:
