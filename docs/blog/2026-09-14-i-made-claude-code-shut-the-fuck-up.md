@@ -58,6 +58,47 @@ So that's what I configured.
 
 And rather than spending the next 3,000 words explaining why, here's how to get there.
 
+# Or Install It Automatically
+
+Don't feel like hand-editing this shit?
+
+I put the output style in a [plugin](https://github.com/The-Running-Dev/SubZeroDev.TerseReport):
+
+```sh
+claude plugin install terse-report --marketplace The-Running-Dev/SubZeroDev.TerseReport
+```
+
+Before Claude Code 2.1.292, it takes two commands:
+
+```sh
+claude plugin marketplace add The-Running-Dev/SubZeroDev.TerseReport
+claude plugin install terse-report@subzerodev
+```
+
+Then run `/reload-plugins` or start a new session. While the plugin is enabled, its style takes priority over your own `outputStyle`, without modifying it.
+
+The output limits, subagent caps, and compaction settings further down are a separate, optional install. It needs Node.js 22+ and Git:
+
+```sh
+npx github:The-Running-Dev/SubZeroDev.TerseReport claude --economy
+```
+
+It shows every change and asks before writing. These caps change how the tools work, not just how Claude reports: long command output gets cut, and conversations compact sooner. Your model, effort level, and `autoMode` rules are still yours to set.
+
+To remove the plugin:
+
+```sh
+claude plugin uninstall terse-report@subzerodev
+```
+
+To undo the installer's settings:
+
+```sh
+npx github:The-Running-Dev/SubZeroDev.TerseReport uninstall
+```
+
+If you'd rather know what you're installing, the rest of this post is the manual version.
+
 # The Five-Minute Version
 
 There are two pieces involved.
