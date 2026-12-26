@@ -211,7 +211,9 @@ $mastheadRequiredText = @(
 
 # The shared HR must remain an apex-style one-pixel border rather than the
 # generic Infima HR with a low-contrast border and a colored background.
-# Verify the actual stylesheet referenced by the generated homepage.
+# Verify the actual stylesheet referenced by the generated homepage. The
+# minifier spells a transparent background according to the builder's browser
+# targets; `initial` is the same value, because a background starts transparent.
 $mastheadHomeHtml = Get-ArtifactContent -RelativePath 'index.html'
 $mastheadStylesheet = [regex]::Match($mastheadHomeHtml, '<link\b(?=[^>]*\brel="stylesheet")[^>]*\bhref="/(assets/css/styles\.[^"]+\.css)"')
 if (-not $mastheadStylesheet.Success) {
@@ -221,7 +223,7 @@ $mastheadCss = Get-ArtifactContent -RelativePath $mastheadStylesheet.Groups[1].V
 $ruleStyle = [regex]::Match($mastheadCss, '\.mh-masthead\s+\.mh-rule\s*\{([^{}]+)\}')
 if (-not $ruleStyle.Success -or
     $ruleStyle.Groups[1].Value -notmatch '(?:^|;)\s*height\s*:\s*0(?:px)?\s*(?:;|$)' -or
-    $ruleStyle.Groups[1].Value -notmatch '(?:^|;)\s*background(?:-color)?\s*:\s*(?:transparent|#0000|#00000000|rgba\(0,\s*0,\s*0,\s*0\))\s*(?:;|$)' -or
+    $ruleStyle.Groups[1].Value -notmatch '(?:^|;)\s*background(?:-color)?\s*:\s*(?:transparent|initial|#0000|#00000000|rgba\(0,\s*0,\s*0,\s*0\))\s*(?:;|$)' -or
     $mastheadCss -notmatch '--mh-color-rule\s*:\s*color-mix\(\s*in srgb\s*,\s*var\(--mh-color-text\)\s+75%\s*,\s*var\(--mh-color-background\)\s*\)') {
     throw "The masthead HR must use the same high-contrast border as the apex site. Found: '$($ruleStyle.Value)'."
 }
