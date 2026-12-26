@@ -42,7 +42,13 @@ export default function BuildingTheBlog(): React.JSX.Element {
             'The wider control model behind repository artifacts, external state, and the content pipeline.',
           href: '/ai-workflow-architecture/',
           variant: 'related'
-        }
+        },
+        {
+          label: 'In practice',
+          title: "My Blog Is Now a Podcast, and Nobody Has to Read It",
+          description: "From a Journal article to a locally generated, reviewed and published podcast episode, with real measurements of narration quality and publishing reliability.",
+          href: '/my-blog-is-now-a-podcast/'
+        },
       ]}
     />
   );
