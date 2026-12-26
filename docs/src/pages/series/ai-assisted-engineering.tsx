@@ -108,6 +108,12 @@ export default function AiAssistedEngineering(): React.JSX.Element {
             'How podcast narration spread across independent applications, and why LLMs have changed which ideas are practical to implement.',
           href: '/the-contamination-effect/'
         },
+        {
+          label: 'In practice',
+          title: "I Built My Own AI Workflow Infrastructure with n8n",
+          description: "Two days of turning n8n into a local orchestration layer for durable AI jobs, human decisions and real software operations.",
+          href: '/i-built-my-own-ai-workflow-infrastructure-with-n8n/'
+        },
       ]}
     />
   );
