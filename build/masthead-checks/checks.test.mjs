@@ -156,13 +156,17 @@ describe('clean mode on the production artifact', () => {
       assert.equal(response.status(), 200);
       assert.equal(await page.evaluate(() => new URL(document.referrer).hostname), 'subzerodev.com');
       await page.locator('html[data-has-hydrated="true"][data-clean="on"]').waitFor();
-      await page.getByRole('heading', { name: 'What the F*** Did I Build This Weekend?', exact: true }).waitFor();
-      assert.equal(await page.getByRole('heading', { name: 'What the Fuck Did I Build This Weekend?', exact: true }).count(), 0);
+      // Docusaurus adds a zero-width permalink character to heading text.
+      // Assert the entire visible heading, ignoring only that anchor marker.
+      const heading = page.locator('h2').filter({ hasText: /^What the / });
+      await heading.waitFor();
+      assert.equal((await heading.textContent()).replace(/\u200b/g, ''), 'What the F*** Did I Build This Weekend?');
 
       await page.goto(origin + path, { waitUntil: 'load' });
       await page.locator('html[data-has-hydrated="true"]').waitFor();
       assert.equal(await page.locator('html').getAttribute('data-clean'), null);
-      await page.getByRole('heading', { name: 'What the Fuck Did I Build This Weekend?', exact: true }).waitFor();
+      await heading.waitFor();
+      assert.equal((await heading.textContent()).replace(/\u200b/g, ''), 'What the Fuck Did I Build This Weekend?');
       assert.deepEqual(problems, []);
     } finally {
       await page.close();
