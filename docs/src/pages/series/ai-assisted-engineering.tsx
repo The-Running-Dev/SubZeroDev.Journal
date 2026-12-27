@@ -114,6 +114,12 @@ export default function AiAssistedEngineering(): React.JSX.Element {
           description: "Two days of turning n8n into a local orchestration layer for durable AI jobs, human decisions and real software operations.",
           href: '/i-built-my-own-ai-workflow-infrastructure-with-n8n/'
         },
+        {
+          label: 'Journal',
+          title: 'One Fucking Guy and a Worn-Out Keyboard',
+          description: 'Twenty-six pull requests in two days, a website that looks like it has a company behind it, and the keyboard I barely use anymore.',
+          href: '/one-fucking-guy-and-a-worn-out-keyboard/'
+        },
       ]}
     />
   );
