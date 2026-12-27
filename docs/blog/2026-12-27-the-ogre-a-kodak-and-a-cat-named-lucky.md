@@ -4,7 +4,7 @@ description: "Six rediscovered photographs, a photography class at Alfred Univer
 slug: the-ogre-a-kodak-and-a-cat-named-lucky
 authors:
   - subzerodev
-date: 2026-12-27T00:00:00Z
+date: 2026-12-27T19:10:55Z
 tags:
   - throwback-thursdays
 ---
