@@ -9,6 +9,14 @@ Append-only. Newest at the top. The rejected alternatives are the point — with
 
 ---
 
+### 2026-12-27 — The shared MCP contract and packages belong to `SubZeroDev.Mcp`; Blog-Bot keeps its own runtime
+Context: `tools/blog-mcp/MCP-NEXT.md` leaves extraction to its Phase 8, after a second real consumer implements a contract. The need is already wider than this repository: five repositories each declare tools in a format of their own, in TypeScript and .NET.
+Chosen: [`SubZeroDev.Mcp`](https://github.com/The-Running-Dev/SubZeroDev.Mcp), MIT-licensed, owns the neutral tool contract, the shared TypeScript and .NET packages and their conformance suite. This settles Phase 8 early, for those only. It holds a drafted contract, a TypeScript contracts package and server, and conformance cases run with synthetic tools; there is no .NET package and nothing is published. Phases 0 to 7 are unchanged and no Blog-Bot code changes; adopting a shared package here is a separate decision.
+Rejected: **Wait for a second consumer of a contract**, as Phase 8 says — each repository keeps its own format in the meantime. **Keep the shared contract in this repository** — .NET consumers would depend on a blog's repository. **The existing contract repository** — its schemas are generated from the code that owns the types, and a contract with two native implementations has no owning language.
+Reversibility: cheap while `SubZeroDev.Mcp` publishes nothing, expensive once consumers depend on a published package.
+
+---
+
 ### 2026-12-21 — The Journal masthead comes from the shared masthead package, delivered through the Docs-Template image
 Context: The 2026-12-19 entry deferred the local masthead translation to the shared package's first release. `subzerodev-platform-ui-masthead` 0.0.3 is published and carries the React wrapper and the SubZeroDev preset. The Journal has no `package.json`; every npm dependency arrives in the immutable `docs-template` image.
 Chosen: The package was added to `Docs-Template` (PRs #82 and #83, exact pin `0.0.3`) and this repository's `BASE_IMAGE` digest in `docs/Dockerfile` and `docs.ps1` is bumped to the image published from that merge. `docs/src/theme/Navbar/index.tsx` now renders the package's `Masthead` with the preset ecosystem row (Journal marked current), the reading controls in the `aside` slot and the Docusaurus navbar in the `nav` slot, so its mobile drawer and search are unchanged. The local identity CSS is removed; navbar rules are scoped to `.mh-masthead`. Page `h1` sizes read the package's `--mh-size-page-heading`; blog post titles keep their article size. This supersedes the 2026-08-11 clause "no new shared package or runtime dependency". `build/Test-DocumentationArtifact.ps1` now asserts the package's classes and that the masthead marks Journal current.
