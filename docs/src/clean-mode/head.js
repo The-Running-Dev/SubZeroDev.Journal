@@ -1,108 +1,137 @@
-// Clean mode — inlined into <head> by plugins/clean-mode.cjs, ahead of the
-// page body, with `config` ({ referrers, words }) from clean-mode.json.
+// Clean mode — inlined into <head> by plugins/clean-mode.cjs.
+// The current document's actual referrer is the only activation input.
+// SPA navigation keeps this document's mode; a new document evaluates its
+// own referrer, without carrying state from earlier visits.
 //
-// A visitor who arrives from a listed referrer host (or any subdomain of one)
-// has that host saved in localStorage. Every later page load, from any source,
-// reads the saved host back, so the whole visit — and later visits — stay clean.
-// There is deliberately no URL switch: the referrer is the only way in.
-//
-// While clean mode is pending the body is hidden and a spinner is shown; the
-// client module (client.js) removes the words once React has hydrated, then
-// reveals the page. Removing them before hydration would make React's markup
-// disagree with the server's.
+// Hide only qualifying documents until React has hydrated, then redact the
+// presented text without altering source content or replacing DOM elements.
 (function (config) {
-  var STORAGE_KEY = 'subzerodev-journal-referrer';
   var root = document.documentElement;
 
-  function qualifies(host) {
-    if (!host || host === location.hostname) return false;
-    return config.referrers.some(function (r) {
-      return host === r || host.slice(-(r.length + 1)) === '.' + r;
-    });
-  }
+  // Remove the obsolete setting even on a direct visit. It never grants access
+  // to clean mode and blocked storage must not affect the current decision.
+  try { localStorage.removeItem('subzerodev-journal-referrer'); } catch (e) { /* storage blocked */ }
 
-  var saved = null;
-  try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) { /* storage blocked */ }
-  var referrer = '';
-  try { referrer = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) { /* bad URL */ }
-  if (qualifies(referrer)) {
-    saved = referrer;
-    try { localStorage.setItem(STORAGE_KEY, referrer); } catch (e) { /* storage blocked */ }
-  }
-  if (!qualifies(saved)) return;
+  var referrer;
+  try { referrer = new URL(document.referrer); } catch (e) { return; }
+  if ((referrer.protocol !== 'https:' && referrer.protocol !== 'http:') ||
+      referrer.hostname === location.hostname ||
+      config.referrers.indexOf(referrer.hostname) === -1) return;
 
   root.setAttribute('data-clean', 'pending');
 
-  var escaped = config.words
-    .slice()
-    .sort(function (a, b) { return b.length - a.length; })
-    .map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
-  var WORDS = new RegExp('\\b(?:' + escaped.join('|') + ')(?:[\'\u2019]s)?\\b', 'gi');
-  var CAP = '\u0001'; // marks a removed word that opened a sentence
-  var GAP = '\u0002'; // marks any other removed word
+  // Configuration validates lowercase ASCII keys and same-length masks.
+  // Match whole words, leave suffix punctuation/possessives untouched and
+  // preserve the exact case of each visible letter. No grammar edits.
+  var words = Object.keys(config.redactions).sort(function (a, b) { return b.length - a.length; });
+  var pattern = new RegExp('(?<![\\p{L}\\p{N}\\p{M}_])(?:' + words.join('|') + ')(?![\\p{L}\\p{N}\\p{M}_])', 'giu');
 
   function scrub(text) {
-    WORDS.lastIndex = 0;
-    if (!text || !WORDS.test(text)) return text;
-    WORDS.lastIndex = 0;
-    var out = text.replace(WORDS, function (match, offset, whole) {
-      var before = whole.slice(0, offset).replace(/[\s\u0001\u0002]+$/, '');
-      var opensSentence = before === '' || /[.!?"\u201c\u2018(>*_]$/.test(before);
-      return opensSentence && /^[A-Z]/.test(match) ? CAP : GAP;
+    return text.replace(pattern, function (match) {
+      var mask = config.redactions[match.toLowerCase()];
+      if (!mask) return match;
+      return match.split('').map(function (letter, i) {
+        return mask[i] === '*' ? '*' : letter;
+      }).join('');
     });
-    // "Fucking recursion" -> "Recursion"
-    out = out.replace(/\u0001[\s\u0001\u0002]*([a-z])/g, function (_, c) { return c.toUpperCase(); });
-    // "a fucking idea" -> "an idea"; "an asshole move" -> "a move"
-    out = out.replace(/\b([Aa])((?:\s*[\u0001\u0002])+\s*)(?=[aeioAEIO])/g, '$1n$2');
-    out = out.replace(/\b([Aa])n((?:\s*[\u0001\u0002])+\s*)(?=[b-df-hj-np-tv-zB-DF-HJ-NP-TV-Z])/g, '$1$2');
-    // "Shit Is Going" -> "Is Going", not " Is Going".
-    out = out.replace(/^(\s*)[\u0001\u0002][\u0001\u0002\s]*/, '$1');
-    out = out.replace(/[\u0001\u0002]/g, '');
-    // Tidy the gap a removed word leaves behind.
-    out = out.replace(/([^\s]) {2,}/g, '$1 ').replace(/ +([,.;:!?)\u201d])/g, '$1').replace(/([(\u201c]) +/g, '$1');
-    return out;
   }
 
-  var SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, INPUT: 1 };
+  var SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'INPUT', 'PRE', 'CODE', 'KBD', 'SAMP']);
+  var BOUNDARY = new Set([
+    'HTML', 'HEAD', 'TITLE', 'BODY', 'ARTICLE', 'SECTION', 'MAIN', 'NAV', 'HEADER', 'FOOTER', 'ASIDE',
+    'DIV', 'P', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'BLOCKQUOTE', 'UL', 'OL', 'LI', 'DL', 'DT', 'DD',
+    'TABLE', 'THEAD', 'TBODY', 'TFOOT', 'TR', 'TD', 'TH', 'CAPTION', 'FIGURE', 'FIGCAPTION',
+    'BUTTON', 'SELECT', 'OPTION', 'LABEL', 'SUMMARY', 'DETAILS', 'BR', 'HR'
+  ]);
   var ATTRIBUTES = ['title', 'alt', 'aria-label'];
+  // If React updates only part of an inline word, read unchanged nodes from
+  // their original text, not from our earlier mask. Weak keys do not retain
+  // removed DOM nodes; a new node value supersedes its old cached text.
+  var originals = new WeakMap();
+
+  function scrubRun(nodes) {
+    var values = nodes.map(function (node) {
+      var saved = originals.get(node);
+      return saved && node.nodeValue === saved.masked ? saved.raw : node.nodeValue;
+    });
+    var masked = scrub(values.join(''));
+    var offset = 0;
+    nodes.forEach(function (node, i) {
+      var raw = values[i];
+      var next = masked.slice(offset, offset + raw.length);
+      offset += raw.length;
+      if (next === raw) originals.delete(node);
+      else originals.set(node, { raw: raw, masked: next });
+      if (node.nodeValue !== next) node.nodeValue = next;
+    });
+  }
 
   function scrubNode(node) {
-    if (node.nodeType === 3) {
-      var parent = node.parentNode;
-      if (parent && SKIP[parent.nodeName]) return;
-      var next = scrub(node.nodeValue);
-      if (next !== node.nodeValue) node.nodeValue = next;
-      return;
+    var run = [];
+    function flush() {
+      if (run.length) scrubRun(run);
+      run = [];
     }
-    if (node.nodeType !== 1 || SKIP[node.nodeName]) return;
-    for (var i = 0; i < ATTRIBUTES.length; i++) {
-      var value = node.getAttribute(ATTRIBUTES[i]);
-      if (value) {
-        var cleaned = scrub(value);
-        if (cleaned !== value) node.setAttribute(ATTRIBUTES[i], cleaned);
+    function visit(current) {
+      if (current.nodeType === 3) {
+        run.push(current);
+        return;
       }
+      if (current.nodeType !== 1) return;
+      var name = current.nodeName;
+      if (SKIP.has(name)) {
+        flush();
+        return;
+      }
+      var boundary = BOUNDARY.has(name);
+      if (boundary) flush();
+      ATTRIBUTES.forEach(function (attr) {
+        var value = current.getAttribute(attr);
+        if (value) {
+          var cleaned = scrub(value);
+          if (cleaned !== value) current.setAttribute(attr, cleaned);
+        }
+      });
+      for (var child = current.firstChild; child; child = child.nextSibling) visit(child);
+      if (boundary) flush();
     }
-    for (var child = node.firstChild; child; child = child.nextSibling) scrubNode(child);
+    visit(node);
+    flush();
+  }
+
+  function scopeFor(node) {
+    var element = node.nodeType === 3 ? node.parentElement : node;
+    if (!element || element.nodeType !== 1 || !element.isConnected) return null;
+    // Do not redact a mutation anywhere inside a protected subtree.
+    for (var parent = element; parent; parent = parent.parentElement) {
+      if (SKIP.has(parent.nodeName)) return null;
+    }
+    // A changed inline node can be one part of a word across siblings.
+    while (element.parentElement && !BOUNDARY.has(element.nodeName)) element = element.parentElement;
+    return element;
   }
 
   var observer = null;
 
   function start() {
-    scrubNode(document.documentElement);
+    scrubNode(root);
     if (!observer) {
-      // React re-renders (and the search box, and the router) put text back;
-      // clean whatever changes. Writes that change nothing end the loop.
       observer = new MutationObserver(function (records) {
-        for (var i = 0; i < records.length; i++) {
-          var r = records[i];
-          if (r.type === 'childList') {
-            for (var j = 0; j < r.addedNodes.length; j++) scrubNode(r.addedNodes[j]);
-          } else {
-            scrubNode(r.target);
+        var scopes = new Set();
+        records.forEach(function (record) {
+          var scope = scopeFor(record.target);
+          if (scope) scopes.add(scope);
+        });
+        // A parent pass already covers its descendants. No-op writes are
+        // avoided, so the observer's own changes settle on the next batch.
+        scopes.forEach(function (scope) {
+          for (var parent = scope.parentElement; parent; parent = parent.parentElement) {
+            if (scopes.has(parent)) return;
           }
-        }
+          scrubNode(scope);
+        });
       });
-      observer.observe(document.documentElement, {
+      observer.observe(root, {
         subtree: true,
         childList: true,
         characterData: true,
@@ -115,8 +144,7 @@
 
   window.__subzerodevCleanMode = { scrub: scrub, start: start };
 
-  // If the client bundle never arrives, clean the static page and show it
-  // rather than leave the spinner up forever.
+  // Reveal and redact the static page if the hydration callback never arrives.
   setTimeout(function () {
     if (root.getAttribute('data-clean') === 'pending') start();
   }, 8000);

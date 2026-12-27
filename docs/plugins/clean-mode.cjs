@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 // Clean mode: visitors referred by a host in clean-mode.json read the Journal
-// with the listed words removed. See src/clean-mode/head.js for the behaviour.
+// with the configured words masked. See src/clean-mode/head.js for the behaviour.
 module.exports = function cleanMode({ siteDir }) {
   const configPath = path.join(siteDir, 'clean-mode.json');
   const headPath = path.join(siteDir, 'src', 'clean-mode', 'head.js');
@@ -12,12 +12,18 @@ module.exports = function cleanMode({ siteDir }) {
     getPathsToWatch: () => [configPath, headPath],
     getClientModules: () => [path.join(siteDir, 'src', 'clean-mode', 'client.js')],
     injectHtmlTags() {
-      const { referrers, words } = JSON.parse(fs.readFileSync(configPath, 'utf8'));
-      if (!Array.isArray(referrers) || !Array.isArray(words) || words.some((w) => typeof w !== 'string' || !w.trim())) {
-        throw new Error('clean-mode.json needs a "referrers" array and a "words" array of non-empty strings.');
+      const { referrers, redactions } = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+      if (!Array.isArray(referrers) || !referrers.length ||
+          referrers.some(host => typeof host !== 'string' || !/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test(host)) ||
+          !redactions || typeof redactions !== 'object' || Array.isArray(redactions) ||
+          !Object.keys(redactions).length ||
+          Object.entries(redactions).some(([word, mask]) =>
+            !/^[a-z]+$/.test(word) || typeof mask !== 'string' || mask.length !== word.length ||
+            !mask.includes('*') || [...mask].some((letter, i) => letter !== '*' && letter !== word[i]))) {
+        throw new Error('clean-mode.json needs exact lowercase referrer hosts and same-length redaction masks (original letters or asterisks).');
       }
-      // "<" escaped so no word can close the script element early.
-      const config = JSON.stringify({ referrers, words }).replace(/</g, '\\u003c');
+      // "<" escaped so no configuration value can close the script element early.
+      const config = JSON.stringify({ referrers, redactions }).replace(/</g, '\\u003c');
       const script = `${fs.readFileSync(headPath, 'utf8').trim()}(${config});`;
       return {
         headTags: [

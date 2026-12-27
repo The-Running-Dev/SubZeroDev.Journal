@@ -320,3 +320,9 @@ Context: The branch updater ran on `pull_request_target` when auto-merge was ena
 Chosen: Run the updater every 15 minutes as well as after every push to `main`. A PR that is already behind is picked up by the next scheduled run.
 Rejected: An Actions policy that allows `pull_request_target` (loosens a security default to save a short wait). The `pull_request` event (does not run while the branch has conflicts, and runs outside `main`, which the key's environment refuses).
 Reversibility: cheap
+
+### 2026-12-27 — Clean mode redacts without remembering referrers
+Context: The existing persisted referrer masked independent direct visits, and word deletion broke headings and sentences.
+Chosen: Qualify each document only by its actual exact apex referrer hostname; retain the decision through internal client-side navigation only. Remove the obsolete storage key. Use length-preserving configured asterisk masks, preserving letters' case, suffixes, punctuation and spacing. Leave original publication artifacts and technical examples unchanged; test the browser entry point in the existing browser gate.
+Rejected: Persistent localStorage or session preferences — can affect an unrelated arrival. Deletion or phrase rewriting — alters the authored grammar and meaning. New runtime language model or dependency — unnecessary for redaction.
+Reversibility: cheap
