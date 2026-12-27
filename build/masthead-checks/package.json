@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Browser checks of the built Journal's masthead.",
   "scripts": {
-    "test": "node --test checks.test.mjs"
+    "test": "node --test checks.test.mjs clean-mode-unit.test.mjs clean-mode.test.mjs"
   },
   "devDependencies": {
     "axe-core": "4.14.1",

@@ -141,3 +141,31 @@ describe('masthead behaviour', () => {
     await page.close();
   });
 });
+
+describe('clean mode on the production artifact', () => {
+  it('masks the keyboard article only with the apex referrer, then restores original text on direct entry', async () => {
+    const path = '/one-fucking-guy-and-a-worn-out-keyboard/';
+    const page = await browser.newPage();
+    const problems = [];
+    page.on('pageerror', error => problems.push(error.message));
+    try {
+      await page.route(url => url.origin !== origin, route => route.abort());
+      // The artifact server is HTTP; use an HTTP referrer here to avoid a
+      // downgrade suppressing it. HTTPS apex clicks are covered by the fixture.
+      const response = await page.goto(origin + path, { referer: 'http://subzerodev.com/', waitUntil: 'load' });
+      assert.equal(response.status(), 200);
+      assert.equal(await page.evaluate(() => new URL(document.referrer).hostname), 'subzerodev.com');
+      await page.locator('html[data-has-hydrated="true"][data-clean="on"]').waitFor();
+      await page.getByRole('heading', { name: 'What the F*** Did I Build This Weekend?', exact: true }).waitFor();
+      assert.equal(await page.getByRole('heading', { name: 'What the Fuck Did I Build This Weekend?', exact: true }).count(), 0);
+
+      await page.goto(origin + path, { waitUntil: 'load' });
+      await page.locator('html[data-has-hydrated="true"]').waitFor();
+      assert.equal(await page.locator('html').getAttribute('data-clean'), null);
+      await page.getByRole('heading', { name: 'What the Fuck Did I Build This Weekend?', exact: true }).waitFor();
+      assert.deepEqual(problems, []);
+    } finally {
+      await page.close();
+    }
+  });
+});
