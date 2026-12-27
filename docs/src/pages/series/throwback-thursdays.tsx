@@ -63,6 +63,13 @@ export default function ThrowbackThursdays(): React.JSX.Element {
           description:
             'A hand-built 2017 interview exercise becomes an AWS Lambda service, an Angular application, and an absurdly complete infrastructure for recommending clothes.',
           href: '/all-this-just-to-recommend-a-fucking-sweater/'
+        },
+        {
+          label: 'Exhibit 010',
+          title: 'The Ogre, a Kodak, and a Cat Named Lucky',
+          description:
+            'Six rediscovered photographs, a photography class at Alfred University around 1998, and the original prints I made by hand.',
+          href: '/the-ogre-a-kodak-and-a-cat-named-lucky/'
         }
       ]}
     />
