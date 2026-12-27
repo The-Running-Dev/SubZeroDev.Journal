@@ -22,11 +22,17 @@ A friend of mine, in his mid-twenties, was working over the weekend. His employe
 
 When I challenged him on it, his response was understandable: the current job market, AI, and the reluctance to bite the hand that feeds him.
 
-He felt he had no alternative.
+He said there were no jobs. He felt he had no alternative.
 
 So I asked for his CV.
 
-Within ten minutes, I had found six potentially relevant job opportunities. After refining the search parameters, that number grew to roughly twenty. Instead of sending him a Markdown document full of links, I asked ChatGPT to create a private website presenting the opportunities, their requirements, their relevance to his experience, and direct application links.
+Within ten minutes, I had found six potentially relevant job opportunities. After refining the search parameters, that number grew to roughly twenty leads. I had thirteen opportunities rechecked against their sources before preparing the final presentation.
+
+Instead of sending him a Markdown document full of links, I had ChatGPT turn that research into a hosted website specifically for his job search. By the end of the evening, I had an actual working website to send him.
+
+The brief was simple: separate broadly eligible European remote opportunities from jobs with more restrictive location requirements, rank the promising matches, and show each role's relevance to his CV, its application route, and the requirements or uncertainties he still needed to check. Date the research so he knows how recent it is. Distinguish a direct application from a listing that needs further investigation or confirmation from a recruiter.
+
+I asked that his name, contact details and original CV stay off the website. He needed the results, not an online copy of his personal information.
 
 I wrote no code. I built no automation. I simply asked an LLM to solve a problem.
 
@@ -108,7 +114,7 @@ There are genuine economic, technological and social challenges facing people to
 
 And finding alternatives doesn't guarantee that those alternatives will work. My friend still needs to apply for those jobs, and there's no guarantee he'll receive an offer.
 
-But now he has roughly twenty opportunities to investigate that he didn't have in front of him earlier that evening.
+But now he has a dedicated job-search website with researched opportunities to investigate, starting from the roughly twenty leads that weren't in front of him earlier that evening. That's not a guarantee of employment, but it is a tangible alternative to assuming there are no jobs.
 
 ## I Feel Like a Fucking Magician
 
@@ -118,7 +124,7 @@ Not because I possess some extraordinary technical ability that nobody else can 
 
 What felt extraordinary was how little separated a conversation about a problem from doing something about it.
 
-A friend felt trapped in his employment situation. Within minutes, I could present him with potential alternatives and offer to establish a professional online presence for him.
+A friend felt trapped in his employment situation. Within minutes, I had found potential alternatives. By the end of the evening, I had delivered a dedicated job-search website and offered to establish a professional online presence for him as well.
 
 No grand technological breakthrough. No elaborate engineering exercise.
 
