@@ -772,6 +772,15 @@ the generic packages. Evidence must include duplicated needs, versioning
 requirements, and independent release value. Without that evidence, keep the
 runtime internal to avoid creating an unsupported framework product.
 
+**Decided 2026-12-27.** The neutral tool contract, the shared TypeScript and
+.NET packages and their conformance suite belong to
+[`SubZeroDev.Mcp`](https://github.com/The-Running-Dev/SubZeroDev.Mcp). No
+second consumer implements that contract yet: the decision rests on duplicated
+need, with five repositories each declaring tools in a format of their own.
+For the contract and those packages only, this settles the second-consumer
+condition in sections 1 and 6 and question 8 in section 18. Phases 0 to 7 are
+unchanged, and Blog-Bot keeps its own runtime. See `design/90-decisions.md`.
+
 ## 17. Definition of done
 
 MCP Next is complete for Blog-Bot when:
