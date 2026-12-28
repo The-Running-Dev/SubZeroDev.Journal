@@ -443,6 +443,13 @@ The docs workflow runs `./build/Test-Documentation.ps1` before the build
 steps are script paths in those inputs; keep their logic in the scripts, not in
 the workflow file.
 
+The build also writes the published content to `mcp-content/` for MCP clients.
+The shared template does not carry that plugin, so `pre-build` installs it with
+`./build/Install-McpContent.ps1` from the lock file in `build/mcp-content/`, and
+`post-build` fails if a post in the RSS feed is missing from the bundle. A local
+preview builds no bundle, so `Test-DocumentationArtifact.ps1` passes only on a
+build made after that install.
+
 README homepage generation is disabled because the blog owns `/`. Do not
 restore `build/ConvertTo-DocumentationHomepage.ps1` or
 `docs/src/pages/index.md` unless the route contract changes again.

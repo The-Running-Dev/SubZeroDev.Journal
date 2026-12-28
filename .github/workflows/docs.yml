@@ -13,7 +13,9 @@ jobs:
     uses: The-Running-Dev/GitHub-ActionTemplates/.github/workflows/docs.yml@v2
     with:
       output: artifacts/docs
-      pre-build: ./build/Test-Documentation.ps1
+      pre-build: |
+        ./build/Test-Documentation.ps1
+        ./build/Install-McpContent.ps1
       # Browser checks of the masthead over the built site: the package's accessibility audit and the
       # controls and mobile drawer.
       node-project: build/masthead-checks

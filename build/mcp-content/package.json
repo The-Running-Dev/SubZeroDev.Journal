@@ -1,0 +1,8 @@
+{
+  "name": "journal-mcp-content",
+  "private": true,
+  "description": "The plugin that writes the Journal's MCP content bundle. The shared site template does not carry it.",
+  "dependencies": {
+    "@subzerodevelopment/docusaurus-plugin-mcp-content": "0.1.0"
+  }
+}
