@@ -303,10 +303,12 @@ async function tagListing(page, name) {
 
 async function articleSnapshot(page) {
   const article = page.locator('main article');
-  await article.locator('h1').waitFor();
+  // The article title is the first H1. Authored content can also contain H1s
+  // (notably the Codex article); include those in the heading comparison.
+  await article.locator('h1').first().waitFor();
   return article.evaluate(el => ({
     title: el.querySelector('h1').textContent,
-    headings: [...el.querySelectorAll('h2,h3,h4,h5,h6')].map(h => h.textContent.replace(/\u200b/g, '')),
+    headings: [...el.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(h => h !== el.querySelector('h1')).map(h => h.textContent.replace(/\u200b/g, '')),
     prose: [...el.querySelectorAll('p:not(:has(code,pre,kbd,samp,input,textarea))')].map(p => p.innerText),
     hrefs: [...el.querySelectorAll('a[href]')].map(a => a.getAttribute('href')),
     code: [...el.querySelectorAll('pre,code,kbd,samp')].map(node => node.textContent)
@@ -345,7 +347,7 @@ describe('Clean Mode discovery and article regressions on the built site', () =>
       assert.equal(await page.locator('header input').inputValue(), 'shut the fuck up');
       await option.click();
       await page.waitForURL(/\/i-made-codex-shut-the-fuck-up-too\/?$/);
-      assert.equal(await page.locator('main h1').textContent(), title);
+      assert.equal(await page.locator('main article h1').first().textContent(), title);
     }
     await assertModes(raw, clean);
   }));
