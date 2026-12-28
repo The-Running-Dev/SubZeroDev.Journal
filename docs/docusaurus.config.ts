@@ -1,4 +1,6 @@
-import type { Config } from '@docusaurus/types';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import type { Config, PluginConfig } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 /**
@@ -17,6 +19,16 @@ const ecosystemLinks: Array<{ href: string; label: string }> = [
   { href: 'https://portfolio.subzerodev.com/', label: 'Portfolio' }
 ];
 
+// Writes the published content to mcp-content/ for MCP clients. It is installed by
+// build/Install-McpContent.ps1, so a preview without it builds the same pages and no bundle.
+const mcpContent = path.resolve(
+  __dirname,
+  '../build/mcp-content/node_modules/@subzerodevelopment/docusaurus-plugin-mcp-content/dist/index.js'
+);
+const mcpContentPlugins: PluginConfig[] = existsSync(mcpContent)
+  ? [[mcpContent, { sourceId: 'journal', sourceRevision: process.env.GITHUB_SHA || undefined }]]
+  : [];
+
 const config: Config = {
   title: 'SubZeroDev Journal',
   tagline: 'Life, software, and the things that happen in between.',
@@ -30,7 +42,7 @@ const config: Config = {
     }
   },
   i18n: { defaultLocale: 'en', locales: ['en'] },
-  plugins: ['./plugins/journal-discovery.cjs', './plugins/clean-mode.cjs'],
+  plugins: ['./plugins/journal-discovery.cjs', './plugins/clean-mode.cjs', ...mcpContentPlugins],
   themes: [
     '@docusaurus/theme-mermaid',
     [

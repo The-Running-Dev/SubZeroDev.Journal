@@ -435,7 +435,23 @@ foreach ($feedPath in @('rss.xml', 'atom.xml')) {
     }
 }
 
+# The MCP content bundle holds what the site publishes: every post in the complete
+# feed is a document, and every document is a built page.
+$bundleManifest = 'mcp-content/v1/manifest.json'
+Assert-ArtifactFile -RelativePath $bundleManifest
+$documentUrls = @((Get-ArtifactContent -RelativePath $bundleManifest | ConvertFrom-Json).documents.canonicalUrl)
+[xml] $rss = Get-ArtifactContent -RelativePath 'rss.xml'
+foreach ($link in $rss.SelectNodes('/rss/channel/item/link')) {
+    if ($documentUrls -cnotcontains $link.InnerText) {
+        throw "The MCP content bundle is missing the published post '$($link.InnerText)'."
+    }
+}
+foreach ($documentUrl in $documentUrls) {
+    $route = [Uri]::UnescapeDataString(([Uri] $documentUrl).AbsolutePath).Trim('/')
+    Assert-ArtifactFile -RelativePath $(if ($route) { "$route/index.html" } else { 'index.html' })
+}
+
 Write-Host (
     "Documentation artifact checks passed: $($requiredRoutes.Count) core routes, " +
-    "$($tagPermalinks.Count) tag routes, and 2 feeds."
+    "$($tagPermalinks.Count) tag routes, 2 feeds, and $($documentUrls.Count) MCP documents."
 ) -ForegroundColor Green
