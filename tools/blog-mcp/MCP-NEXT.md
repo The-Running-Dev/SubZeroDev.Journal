@@ -774,7 +774,7 @@ runtime internal to avoid creating an unsupported framework product.
 
 **Decided 2026-12-27.** The neutral tool contract, the shared TypeScript and
 .NET packages and their conformance suite belong to
-[`SubZeroDev.Mcp`](https://github.com/The-Running-Dev/SubZeroDev.Mcp). No
+[`SubZeroDev.MCP`](https://github.com/The-Running-Dev/SubZeroDev.MCP). No
 second consumer implements that contract yet: the decision rests on duplicated
 need, with five repositories each declaring tools in a format of their own.
 For the contract and those packages only, this settles the second-consumer

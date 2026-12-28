@@ -9,11 +9,11 @@ Append-only. Newest at the top. The rejected alternatives are the point — with
 
 ---
 
-### 2026-12-27 — The shared MCP contract and packages belong to `SubZeroDev.Mcp`; Blog-Bot keeps its own runtime
+### 2026-12-27 — The shared MCP contract and packages belong to `SubZeroDev.MCP`; Blog-Bot keeps its own runtime
 Context: `tools/blog-mcp/MCP-NEXT.md` leaves extraction to its Phase 8, after a second real consumer implements a contract. The need is already wider than this repository: five repositories each declare tools in a format of their own, in TypeScript and .NET.
-Chosen: [`SubZeroDev.Mcp`](https://github.com/The-Running-Dev/SubZeroDev.Mcp), MIT-licensed, owns the neutral tool contract, the shared TypeScript and .NET packages and their conformance suite. This settles Phase 8 early, for those only. It holds a drafted contract, a TypeScript contracts package and server, and conformance cases run with synthetic tools; there is no .NET package and nothing is published. Phases 0 to 7 are unchanged and no Blog-Bot code changes; adopting a shared package here is a separate decision.
+Chosen: [`SubZeroDev.MCP`](https://github.com/The-Running-Dev/SubZeroDev.MCP), MIT-licensed, owns the neutral tool contract, the shared TypeScript and .NET packages and their conformance suite. This settles Phase 8 early, for those only. It holds a drafted contract, a TypeScript contracts package and server, and conformance cases run with synthetic tools; there is no .NET package and nothing is published. Phases 0 to 7 are unchanged and no Blog-Bot code changes; adopting a shared package here is a separate decision.
 Rejected: **Wait for a second consumer of a contract**, as Phase 8 says — each repository keeps its own format in the meantime. **Keep the shared contract in this repository** — .NET consumers would depend on a blog's repository. **The existing contract repository** — its schemas are generated from the code that owns the types, and a contract with two native implementations has no owning language.
-Reversibility: cheap while `SubZeroDev.Mcp` publishes nothing, expensive once consumers depend on a published package.
+Reversibility: cheap while `SubZeroDev.MCP` publishes nothing, expensive once consumers depend on a published package.
 
 ---
 
