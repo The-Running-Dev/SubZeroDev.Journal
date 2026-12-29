@@ -120,6 +120,12 @@ export default function AiAssistedEngineering(): React.JSX.Element {
           description: 'Twenty-six pull requests in two days, a website that looks like it has a company behind it, and the keyboard I barely use anymore.',
           href: '/one-fucking-guy-and-a-worn-out-keyboard/'
         },
+        {
+          label: 'Journal',
+          title: 'Eleven Pull Requests Later, I Was Still the Coordinator',
+          description: 'A real cross-repository trial of Claude Projects beta, the coordination it delivered, and the engineering controls still missing.',
+          href: '/claude-projects-eleven-pull-requests-later/'
+        },
       ]}
     />
   );
