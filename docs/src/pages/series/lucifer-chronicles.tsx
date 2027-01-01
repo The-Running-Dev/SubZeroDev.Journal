@@ -10,6 +10,12 @@ export default function LuciferChronicles(): React.JSX.Element {
       entries={[
         {
           label: 'Journal',
+          title: 'When the Fuck Did All This Become Normal?',
+          description: 'Reaction videos, AI percentiles, food photography, and the moment Lucifer realizes that humanity has made his entire department redundant.',
+          href: '/when-the-fuck-did-all-this-become-normal/'
+        },
+        {
+          label: 'Journal',
           title: "Apparently, I'm Spending New Year's on Mars",
           description: "A disconnected dating-app exchange becomes a New Year's itinerary, while a stranger at a hookah lounge appoints himself my romantic image consultant.",
           href: '/apparently-im-spending-new-years-on-mars/'
